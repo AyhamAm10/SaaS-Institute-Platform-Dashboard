@@ -3,6 +3,7 @@
 import { createContext, useContext } from 'react';
 import { createControllerStore } from '@/src/core/mirror';
 import { InstituteTabState } from '../state/institute-tab.state';
+import { platformBrand, resolvedBrand } from '@/src/theme/institute-brand';
 
 export type InstituteTabStore = ReturnType<typeof createInstituteTabStore>;
 
@@ -10,6 +11,7 @@ export function createInstituteTabStore() {
   return createControllerStore<InstituteTabState>((set) => ({
     profile: null,
     form: {
+      ...platformBrand,
       name: '',
       phone: '',
       address: '',
@@ -30,6 +32,8 @@ export function createInstituteTabStore() {
           isLoading,
           initialTimezone: profile.timezone || 'Asia/Damascus',
           form: {
+            ...resolvedBrand(profile),
+            logoUrl: profile.logoUrl || '',
             name: profile.name || '',
             phone: profile.phone || '',
             address: profile.address || '',

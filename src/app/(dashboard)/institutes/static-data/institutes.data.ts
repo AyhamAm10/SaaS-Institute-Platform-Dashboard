@@ -1,9 +1,10 @@
 import { FeatureKey } from '@/src/core/api';
+import { platformBrand } from '@/src/theme/institute-brand';
 
 /** Default brand colors proposed for a new institute (editable in the form). */
 export const DEFAULT_INSTITUTE_COLORS = {
-  primary: '#1a73e8',
-  secondary: '#34a853',
+  primary: platformBrand.primaryColor,
+  secondary: platformBrand.secondaryColor,
 } as const;
 
 /** Time zone of a new institute (Syria). */
@@ -80,8 +81,6 @@ export const institutesLabels = {
   detailsTimezone: 'المنطقة الزمنية',
   instituteAddress: 'عنوان المعهد',
   instituteAddressPlaceholder: 'المدينة، الحي، الشارع',
-  instituteLogoUrl: 'رابط شعار المعهد (اختياري)',
-  instituteLogoUrlPlaceholder: 'https://...',
   institutePrimaryColor: 'اللون الرئيسي للهوية',
   instituteSecondaryColor: 'اللون الثانوي للهوية',
 

@@ -6,13 +6,16 @@ import { AppButton, AppInput, AppSelect } from '@/src/components/controllers';
 import { inputText } from '@/src/core/format';
 import { useInstituteTabMirror } from '../store/useInstituteTabMirror';
 import { COMMON_TIMEZONES } from '../static-data/timezones.data';
+import { InstituteBrandFields } from './InstituteBrandFields';
 
 interface InstituteTabViewProps {
   onSave: () => void;
+  onUploadLogo: (file: File) => Promise<void>;
+  onCopyDownloadLink: () => Promise<void>;
   canManage: boolean;
 }
 
-export function InstituteTabView({ onSave, canManage }: InstituteTabViewProps) {
+export function InstituteTabView({ onSave, onUploadLogo, onCopyDownloadLink, canManage }: InstituteTabViewProps) {
   const form = useInstituteTabMirror('form');
   const initialTimezone = useInstituteTabMirror('initialTimezone');
   const isLoading = useInstituteTabMirror('isLoading');
@@ -122,6 +125,7 @@ export function InstituteTabView({ onSave, canManage }: InstituteTabViewProps) {
           </Stack>
         </Stack>
       </Paper>
+      <InstituteBrandFields canManage={canManage} onUploadLogo={onUploadLogo} onCopyDownloadLink={onCopyDownloadLink} />
     </Stack>
   );
 }

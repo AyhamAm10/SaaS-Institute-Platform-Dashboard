@@ -2,7 +2,9 @@
 
 import { ColorInput, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import { IconSchool } from '@tabler/icons-react';
-import { AppInput, AppSelect } from '@/src/components/controllers';
+import { AppButton, AppInput, AppSelect } from '@/src/components/controllers';
+import { AppFilePicker } from '@/src/components/controllers/file-picker/AppFilePicker';
+import { BrandMark } from '@/src/components/controllers/sidebar/ui/shared/SidebarBrand';
 import { useInstitutesMirror } from '../store/useInstitutesMirror';
 import { institutesLabels, TIMEZONE_OPTIONS } from '../static-data/institutes.data';
 import { inputText } from '@/src/core/format';
@@ -18,6 +20,8 @@ export function InstituteInfoFields() {
   const form = useInstitutesMirror('form');
   const formErrors = useInstitutesMirror('formErrors');
   const setFormField = useInstitutesMirror('setFormField');
+  const editingInstitute = useInstitutesMirror('editingInstitute');
+  const isSubmitting = useInstitutesMirror('isSubmitting');
 
   const isEdit = drawerMode === 'edit';
 
@@ -84,14 +88,23 @@ export function InstituteInfoFields() {
         required
       />
 
-      <AppInput
-        type="url"
-        label={institutesLabels.instituteLogoUrl}
-        placeholder={institutesLabels.instituteLogoUrlPlaceholder}
-        value={form.logoUrl}
-        onChange={(val) => setFormField('logoUrl', inputText(val))}
-        error={formErrors['logoUrl']}
-      />
+      <Stack gap="xs">
+        <Group>
+          {editingInstitute && <BrandMark logoUrl={editingInstitute.logoUrl} code={editingInstitute.code} />}
+          <AppFilePicker
+            label={editingInstitute?.logoUrl ? 'استبدال شعار المعهد' : 'اختيار شعار المعهد'}
+            accept="image/png,image/jpeg,image/webp"
+            disabled={isSubmitting}
+            onSelect={(file) => setFormField('logo', file)}
+          />
+          {form.logo && (
+            <AppButton type="button" variant="ghost" disabled={isSubmitting} onClick={() => setFormField('logo', null)}>
+              إزالة الاختيار
+            </AppButton>
+          )}
+        </Group>
+        <Text size="xs" c="dimmed" role="status">{form.logo?.name ?? 'PNG أو JPG أو WebP، حتى 5 ميغابايت'}</Text>
+      </Stack>
 
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
         <ColorInput

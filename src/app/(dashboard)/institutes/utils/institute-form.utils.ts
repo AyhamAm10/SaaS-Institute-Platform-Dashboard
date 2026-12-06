@@ -38,7 +38,7 @@ export function toInstituteDetailsPayload(form: InstituteFormState) {
     name: form.name.trim(),
     code: form.code.trim().toUpperCase() || undefined,
     timezone: form.timezone || undefined,
-    logoUrl: form.logoUrl.trim() || undefined,
+    logo: form.logo ?? undefined,
     primaryColor: form.primaryColor || undefined,
     secondaryColor: form.secondaryColor || undefined,
     phone: form.phone.trim(),

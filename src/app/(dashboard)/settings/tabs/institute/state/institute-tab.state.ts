@@ -1,6 +1,9 @@
 import { InstituteProfile } from '@/src/core/api';
 
 export interface InstituteFormState {
+  logoUrl: string;
+  primaryColor: string;
+  secondaryColor: string;
   name: string;
   phone: string;
   address: string;

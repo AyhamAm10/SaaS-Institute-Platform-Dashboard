@@ -33,6 +33,7 @@ export interface SafeUser {
  */
 export interface InstituteInfo {
   id: number;
+  code?: string;
   name: string;
   logoUrl?: string | null;
   primaryColor?: string | null;

@@ -1,0 +1,39 @@
+import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { getApiErrorMessage } from '@/src/core/api';
+import { publishAppRelease } from '@/src/core/api/app-distribution.api';
+import { AppReleasesQuerySync, appReleasesKey } from './AppReleasesQuerySync';
+import { AppReleasesContext, createAppReleasesStore, emptyReleaseDraft } from './store/app-releases.store';
+import { AppReleasesView } from './ui/AppReleasesView';
+
+export function AppReleasesController() {
+  const [store] = useState(createAppReleasesStore);
+  const queryClient = useQueryClient();
+  const publish = useMutation({ mutationFn: () => publishAppRelease(store.getState().draft, (progress) => store.setState({ progress })) });
+
+  const submit = async () => {
+    const { pending, draft } = store.getState();
+    if (pending) return;
+    if (!draft.file || !draft.version.trim() || !/^\d+$/.test(draft.versionCode) || !draft.releaseNotes.trim()) {
+      store.setState({ status: { text: 'أكمل بيانات الإصدار واختر ملف APK', error: true } });
+      return;
+    }
+    store.setState({ pending: true, progress: 0, status: null });
+    try {
+      await publish.mutateAsync();
+      store.setState({ draft: emptyReleaseDraft, status: { text: 'تم نشر الإصدار', error: false } });
+      await queryClient.invalidateQueries({ queryKey: appReleasesKey });
+    } catch (error) {
+      store.setState({ status: { text: getApiErrorMessage(error, 'تعذر نشر الإصدار'), error: true } });
+    } finally {
+      store.setState({ pending: false });
+    }
+  };
+
+  return (
+    <AppReleasesContext.Provider value={store}>
+      <AppReleasesQuerySync store={store} />
+      <AppReleasesView submit={submit} retry={() => void queryClient.invalidateQueries({ queryKey: appReleasesKey })} />
+    </AppReleasesContext.Provider>
+  );
+}

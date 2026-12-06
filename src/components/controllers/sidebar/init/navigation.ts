@@ -190,6 +190,7 @@ export const defaultNavigationConfig: NavItem[] = [
  * Authoritative Navigation Schema (Arabic) for Platform Super Admin
  */
 export const superAdminNavigationConfig: NavItem[] = [
+  { key: 'app-releases', label: 'إصدارات التطبيقات', icon: IconSettings, href: '/app-releases' },
   {
     key: 'dashboard',
     label: 'لوحة التحكم المركزية',

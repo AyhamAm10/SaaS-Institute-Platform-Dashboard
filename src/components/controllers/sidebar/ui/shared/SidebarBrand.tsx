@@ -3,15 +3,19 @@
 import { Box, Group, Image, Stack, Text, rem } from '@mantine/core';
 import { useAuth } from '@/src/core/auth';
 import { useActiveContextLabels } from '../../../layout/useActiveContextLabels';
+import { instituteLogoUrl } from '@/src/theme/institute-brand';
 
 export const BRAND_LOGO_SRC = '/brand/logo-mark.png';
 
 export interface BrandMarkProps {
   size?: number;
+  logoUrl?: string | null;
+  code?: string;
 }
 
 /** Institute logo mark on its native black tile, with a soft orange glow. */
-export function BrandMark({ size = 44 }: BrandMarkProps) {
+export function BrandMark({ size = 44, logoUrl, code }: BrandMarkProps) {
+  const logo = instituteLogoUrl(logoUrl, code);
   return (
     <Box
       style={{
@@ -25,7 +29,7 @@ export function BrandMark({ size = 44 }: BrandMarkProps) {
           '0 10px 20px -8px rgba(20, 20, 22, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
       }}
     >
-      <Image src={BRAND_LOGO_SRC} alt="شعار معهد جيل السلام" w="100%" h="100%" fit="cover" />
+      <Image src={logo} fallbackSrc={BRAND_LOGO_SRC} alt="شعار المعهد" w="100%" h="100%" fit={logoUrl ? 'contain' : 'cover'} />
     </Box>
   );
 }
@@ -44,14 +48,14 @@ export function SidebarBrand({ compact }: SidebarBrandProps) {
   if (compact) {
     return (
       <Group justify="center">
-        <BrandMark size={44} />
+        <BrandMark size={44} logoUrl={user?.institute?.logoUrl} code={user?.institute?.code} />
       </Group>
     );
   }
 
   return (
     <Group gap="sm" wrap="nowrap" px={4}>
-      <BrandMark size={46} />
+      <BrandMark size={46} logoUrl={user?.institute?.logoUrl} code={user?.institute?.code} />
       <Stack gap={2} style={{ minWidth: 0 }}>
         <Text fw={600} size="sm" c="var(--app-text-primary)" truncate>
           {user?.institute?.name || 'معهد جيل السلام'}

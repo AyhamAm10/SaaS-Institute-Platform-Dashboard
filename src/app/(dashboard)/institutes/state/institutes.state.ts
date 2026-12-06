@@ -4,7 +4,7 @@ export interface InstituteFormState {
   name: string;
   code: string;
   timezone: string;
-  logoUrl: string;
+  logo: File | null;
   primaryColor: string;
   secondaryColor: string;
   phone: string;
@@ -65,7 +65,7 @@ export interface InstitutesState {
   openCreateDrawer: () => void;
   openEditDrawer: (institute: Institute) => void;
   closeFormDrawer: () => void;
-  setFormField: (field: keyof InstituteFormState, value: string) => void;
+  setFormField: <Field extends keyof InstituteFormState>(field: Field, value: InstituteFormState[Field]) => void;
   resetForm: () => void;
   setFieldError: (field: string, error: string | null) => void;
   setGeneralError: (error: string | null) => void;

@@ -9,6 +9,8 @@ import { useInstitutesMirror } from '../store/useInstitutesMirror';
 import { InstituteContactBranding } from './InstituteContactBranding';
 import { InstituteAdminCard } from './InstituteAdminCard';
 import { DEFAULT_INSTITUTE_COLORS, institutesLabels } from '../static-data/institutes.data';
+import { instituteLogoUrl } from '@/src/theme/institute-brand';
+import { instituteDownloadPath } from '@/src/core/api/app-distribution.api';
 
 /**
  * InstituteDetailsDrawer
@@ -58,7 +60,7 @@ export function InstituteDetailsDrawer({ featuresSlot }: InstituteDetailsDrawerP
           >
             <Group gap="md">
               <Avatar
-                src={selectedInstitute.logoUrl || null}
+                src={selectedInstitute.logoUrl ? instituteLogoUrl(selectedInstitute.logoUrl, selectedInstitute.code) : null}
                 alt={selectedInstitute.name}
                 color="primary"
                 radius="xl"
@@ -89,6 +91,9 @@ export function InstituteDetailsDrawer({ featuresSlot }: InstituteDetailsDrawerP
           </Paper>
 
           <InstituteContactBranding />
+          {selectedInstitute.code && selectedInstitute.code !== 'PLATFORM' && (
+            <Group><AppButton href={instituteDownloadPath(selectedInstitute.code)} variant="outline">صفحة تنزيل التطبيقات</AppButton></Group>
+          )}
 
           <Divider />
 

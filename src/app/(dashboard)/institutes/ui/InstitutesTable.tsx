@@ -8,6 +8,7 @@ import { DataModuleColumn } from '@/src/components/controllers/data-module';
 import { StatusBadge } from '@/src/components/controllers/badge';
 import { institutesLabels } from '../static-data/institutes.data';
 import { InstituteActionsCell } from './InstituteActionsCell';
+import { instituteLogoUrl } from '@/src/theme/institute-brand';
 
 export function getInstitutesColumns(
   openDetailsDrawer: (institute: Institute) => void,
@@ -23,7 +24,7 @@ export function getInstitutesColumns(
       render: (institute) => (
         <Group gap="sm" wrap="nowrap">
           <Avatar
-            src={institute.logoUrl || null}
+            src={institute.logoUrl ? instituteLogoUrl(institute.logoUrl, institute.code) : null}
             alt={institute.name}
             color="primary"
             radius="md"

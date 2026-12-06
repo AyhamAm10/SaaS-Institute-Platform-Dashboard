@@ -16,6 +16,9 @@ export interface InstituteProfile {
 }
 
 export interface UpdateInstituteProfilePayload {
+  logoUrl?: string;
+  primaryColor?: string;
+  secondaryColor?: string;
   name?: string;
   phone?: string;
   address?: string;
@@ -56,7 +59,23 @@ export function useUpdateInstituteProfileMutation() {
       updateInstituteProfile(payload),
     onSuccess: (updated) => {
       queryClient.setQueryData(instituteProfileKeys.profile(), updated);
+      void queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
     },
+  });
+}
+
+export function useUploadInstituteLogoMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (file: File) => {
+      const body = new FormData();
+      body.append('file', file);
+      const { data } = await apiClient.post<InstituteProfile>('/institute/profile/logo', body, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return data;
+    },
+    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['auth', 'me'] }); },
   });
 }
 
