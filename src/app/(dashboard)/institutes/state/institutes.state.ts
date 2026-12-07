@@ -40,6 +40,8 @@ export interface InstitutesState {
   formDrawerOpened: boolean;
   drawerMode: InstituteDrawerMode;
   editingInstitute: Institute | null;
+  deletingInstitute: Institute | null;
+  setDeletingInstitute: (institute: Institute | null) => void;
   form: InstituteFormState;
   formErrors: Record<string, string>;
   generalError: string | null;

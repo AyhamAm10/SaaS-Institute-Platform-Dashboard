@@ -47,6 +47,8 @@ export function createInstitutesStore(): InstitutesStore {
     formDrawerOpened: false,
     drawerMode: 'create',
     editingInstitute: null,
+    deletingInstitute: null,
+    setDeletingInstitute: (deletingInstitute) => set({ deletingInstitute }),
     form: { ...defaultFormState },
     formErrors: {},
     generalError: null,

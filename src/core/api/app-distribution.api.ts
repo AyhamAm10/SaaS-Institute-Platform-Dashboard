@@ -51,7 +51,7 @@ export async function publishAppRelease(draft: ReleaseDraft, onProgress: (progre
   for (const [key, value] of Object.entries(metadata)) form.append(key, value);
   form.append('file', file);
   await apiClient.post('/app-releases', form, {
-    timeout: 240000,
+    timeout: 640000,
     headers: { 'Content-Type': 'multipart/form-data' },
     onUploadProgress: ({ total, loaded }) => {
       if (total) onProgress(Math.round((100 * loaded) / total));

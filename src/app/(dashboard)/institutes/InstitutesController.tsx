@@ -13,6 +13,7 @@ import { createInstitutesStore, InstitutesContext } from './store/institutes.sto
 import { InstitutesView } from './ui/InstitutesView';
 import { extractApiError, toInstituteDetailsPayload, validateInstituteForm } from './utils/institute-form.utils';
 import { FeaturesSync, QuerySync } from './InstitutesQuerySync';
+import { InstituteDeleteController } from './InstituteDeleteController';
 
 /**
  * InstitutesController
@@ -91,6 +92,7 @@ export function InstitutesController() {
     <InstitutesContext.Provider value={store}>
       <QuerySync store={store} />
       <FeaturesSync store={store} />
+      <InstituteDeleteController />
       <InstitutesView onRefresh={handleRefetch} onFormSubmit={handleFormSubmit} onToggleFeature={handleToggleFeature} />
     </InstitutesContext.Provider>
   );

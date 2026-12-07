@@ -39,10 +39,11 @@ export function InstitutesView({ onRefresh, onFormSubmit, onToggleFeature }: Ins
   const openCreateDrawer = useInstitutesMirror('openCreateDrawer');
   const openDetailsDrawer = useInstitutesMirror('openDetailsDrawer');
   const openEditDrawer = useInstitutesMirror('openEditDrawer');
+  const openDelete = useInstitutesMirror('setDeletingInstitute');
 
   const columns = useMemo(
-    () => getInstitutesColumns(openDetailsDrawer, openEditDrawer),
-    [openDetailsDrawer, openEditDrawer],
+    () => getInstitutesColumns(openDetailsDrawer, openEditDrawer, openDelete),
+    [openDetailsDrawer, openEditDrawer, openDelete],
   );
 
   return (

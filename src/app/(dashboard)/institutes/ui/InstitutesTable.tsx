@@ -13,6 +13,7 @@ import { instituteLogoUrl } from '@/src/theme/institute-brand';
 export function getInstitutesColumns(
   openDetailsDrawer: (institute: Institute) => void,
   openEditDrawer: (institute: Institute) => void,
+  openDelete: (institute: Institute) => void,
 ): DataModuleColumn<Institute>[] {
   return [
     {
@@ -127,6 +128,7 @@ export function getInstitutesColumns(
           institute={institute}
           onDetails={openDetailsDrawer}
           onEdit={openEditDrawer}
+          onDelete={openDelete}
         />
       ),
     },

@@ -108,6 +108,10 @@ export async function getInstituteById(id: number): Promise<Institute> {
   return data;
 }
 
+export async function deleteInstitute(id: number): Promise<void> {
+  await apiClient.delete(`/institutes/${id}`);
+}
+
 export async function createInstitute(
   payload: CreateInstitutePayload,
 ): Promise<InstituteWithAdminResponse> {
