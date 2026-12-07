@@ -32,6 +32,7 @@ export interface ReleaseDraft {
 }
 
 export interface PublicInstituteBrand extends InstituteBrand {
+  appDownloadTrack?: import('./institutes.api').AppDownloadTrack;
   code: string;
   name: string;
 }

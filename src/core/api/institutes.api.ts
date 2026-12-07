@@ -20,6 +20,8 @@ export interface InstituteCount {
   students: number;
 }
 
+export type AppDownloadTrack = 'GENERAL' | 'JEEL_AL_SALAM';
+
 export interface Institute {
   id: number;
   /** Login code users enter when their phone exists in several institutes. */
@@ -28,6 +30,7 @@ export interface Institute {
   /** IANA time zone used for today's date, attendance and due dates. */
   timezone: string;
   logoUrl?: string;
+  appDownloadTrack?: AppDownloadTrack;
   primaryColor?: string;
   secondaryColor?: string;
   phone: string;
@@ -44,6 +47,7 @@ export interface CreateInstitutePayload {
   code?: string;
   timezone?: string;
   logo?: File;
+  appDownloadTrack?: AppDownloadTrack;
   primaryColor?: string;
   secondaryColor?: string;
   phone: string;

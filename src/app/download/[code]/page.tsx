@@ -22,8 +22,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
   const { code } = await params;
   const brand = await loadBrand(code);
   if (!brand) notFound();
-  const salamCode = process.env.JEEL_SALAM_INSTITUTE_CODE?.trim().toUpperCase();
-  const prefix = brand.code.toUpperCase() === salamCode ? '' : 'institute-';
+  const prefix = brand.appDownloadTrack === 'JEEL_AL_SALAM' ? '' : 'institute-';
   const [parentsResponse, teacherResponse] = await Promise.all([
     fetch(publicApiUrl("/app-releases/active?app=" + prefix + "parents"), { cache: 'no-store' }),
     fetch(publicApiUrl("/app-releases/active?app=" + prefix + "teacher"), { cache: 'no-store' }),

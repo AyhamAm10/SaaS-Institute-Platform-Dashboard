@@ -5,6 +5,7 @@ export interface InstituteFormState {
   code: string;
   timezone: string;
   logo: File | null;
+  appDownloadTrack: import('@/src/core/api/institutes.api').AppDownloadTrack;
   primaryColor: string;
   secondaryColor: string;
   phone: string;

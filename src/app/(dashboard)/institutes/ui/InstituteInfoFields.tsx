@@ -71,6 +71,15 @@ export function InstituteInfoFields() {
       />
 
       <AppSelect
+        label="نسخ التطبيقات على صفحة التنزيل"
+        value={form.appDownloadTrack}
+        data={[{ value: 'GENERAL', label: 'تطبيقات المعاهد العامة' }, { value: 'JEEL_AL_SALAM', label: 'تطبيقات جيل السلام' }]}
+        disabled={isSubmitting}
+        onChange={(value: string | null) => {
+          if (value === 'GENERAL' || value === 'JEEL_AL_SALAM') setFormField('appDownloadTrack', value);
+        }}
+      />
+      <AppSelect
         label={institutesLabels.instituteTimezone}
         description={institutesLabels.instituteTimezoneHint}
         data={TIMEZONE_OPTIONS}
