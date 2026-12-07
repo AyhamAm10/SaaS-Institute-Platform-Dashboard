@@ -13,8 +13,8 @@ const alexandria = Alexandria({
 });
 
 export const metadata: Metadata = {
-  title: 'معهد جيل السلام | لوحة التحكم',
-  description: 'لوحة التحكم الإدارية لمعهد جيل السلام',
+  title: ' لوحة التحكم ',
+  description: 'لوحة التحكم الإدارية للمعهد ',
 };
 
 export default function RootLayout({
