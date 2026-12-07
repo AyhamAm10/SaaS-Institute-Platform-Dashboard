@@ -15,7 +15,8 @@ const columns = [
 ];
 
 export function ReleaseHistory({ retry }: { retry: () => void }) {
-  const data = useAppReleasesMirror('rows');
+  const { app } = useAppReleasesMirror('draft');
+  const data = useAppReleasesMirror('rows').filter((row) => row.app.startsWith('institute-') === app.startsWith('institute-'));
   const isLoading = useAppReleasesMirror('loading');
   const error = useAppReleasesMirror('historyError');
   if (error) return <Alert color="red">{error} <AppButton onClick={retry}>إعادة المحاولة</AppButton></Alert>;

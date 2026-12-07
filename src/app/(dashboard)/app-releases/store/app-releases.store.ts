@@ -4,7 +4,7 @@ import { createControllerStore } from '@/src/core/mirror';
 import type { ReleaseDraft } from '@/src/core/api/app-distribution.api';
 import type { AppReleasesState } from '../state/app-releases.state';
 
-export const emptyReleaseDraft: ReleaseDraft = { app: 'parents', version: '', versionCode: '', releaseNotes: '', policy: 'optional', file: null };
+export const emptyReleaseDraft: ReleaseDraft = { app: 'institute-parents', version: '', versionCode: '', releaseNotes: '', policy: 'optional', file: null };
 
 export function createAppReleasesStore() {
   return createControllerStore<AppReleasesState>((set) => ({

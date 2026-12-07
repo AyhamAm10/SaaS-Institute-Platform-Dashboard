@@ -3,6 +3,8 @@ import type { ReleaseDraft } from '@/src/core/api/app-distribution.api';
 const packages = {
   parents: 'me.ayhamashram.jil.parents',
   teacher: 'me.ayhamashram.jil.teacher',
+  'institute-parents': 'me.ayhamashram.institute.parents',
+  'institute-teacher': 'me.ayhamashram.institute.teacher',
 };
 
 const read = async (file: Blob, start: number, length: number) =>

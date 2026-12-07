@@ -28,7 +28,7 @@ export function AppReleasesController() {
         return;
       }
       await publish.mutateAsync(draft);
-      store.setState({ draft: emptyReleaseDraft, status: { text: 'تم نشر الإصدار', error: false } });
+      store.setState({ draft: { ...emptyReleaseDraft, app: draft.app }, status: { text: 'تم نشر الإصدار', error: false } });
       await queryClient.invalidateQueries({ queryKey: appReleasesKey });
     } catch (error) {
       store.setState({ status: { text: getApiErrorMessage(error, 'تعذر نشر الإصدار'), error: true } });

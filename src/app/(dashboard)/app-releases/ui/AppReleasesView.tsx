@@ -12,15 +12,24 @@ export function AppReleasesView({ submit, retry }: { submit: () => Promise<void>
   const progress = useAppReleasesMirror('progress');
   const status = useAppReleasesMirror('status');
   const patch = useAppReleasesMirror('patchDraft');
+  const general = draft.app.startsWith('institute-');
+  const apps = general ? ['institute-parents', 'institute-teacher'] as const : ['parents', 'teacher'] as const;
   return (
     <Stack gap="xl">
       <Paper p="xl" radius="xl" withBorder>
         <form onSubmit={(event) => { event.preventDefault(); void submit(); }}>
           <Stack gap="lg">
             <Title order={1} size="h3">إصدارات تطبيقات أندرويد</Title>
+            <AppSelect label="مسار النشر" value={general ? 'institutes' : 'salam'}
+              data={[{ value: 'institutes', label: 'تطبيقات المعاهد' }, { value: 'salam', label: 'جيل السلام' }]}
+              disabled={pending} onChange={(value: string | null) => {
+                if (value === 'institutes' || value === 'salam') {
+                  patch({ app: value === 'institutes' ? 'institute-parents' : 'parents', file: null });
+                }
+              }} />
             <SimpleGrid cols={{ base: 1, sm: 2 }}>
-              <AppSelect label="التطبيق" value={draft.app} data={Object.entries(androidApps).map(([value, label]) => ({ value, label }))}
-                disabled={pending} onChange={(value: string | null) => { if (value === 'parents' || value === 'teacher') patch({ app: value }); }} />
+              <AppSelect label="التطبيق" value={draft.app} data={apps.map((value) => ({ value, label: androidApps[value] }))}
+                disabled={pending} onChange={(value: string | null) => { if (value === apps[0] || value === apps[1]) patch({ app: value }); }} />
               <AppSelect label="سياسة التحديث" value={draft.policy} data={[{ value: 'optional', label: 'اختياري' }, { value: 'mandatory', label: 'إلزامي' }]}
                 disabled={pending} onChange={(value: string | null) => { if (value === 'optional' || value === 'mandatory') patch({ policy: value }); }} />
               <AppInput label="الإصدار الظاهر" value={draft.version} placeholder="1.0.2" onChange={(value) => patch({ version: inputText(value) })} required disabled={pending} />

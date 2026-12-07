@@ -1,8 +1,8 @@
 import { apiClient, API_BASE_URL } from './client';
 import type { InstituteBrand } from '@/src/theme/institute-brand';
 
-export type AndroidApp = 'parents' | 'teacher';
-export const androidApps: Record<AndroidApp, string> = { parents: 'الطلاب والأهالي', teacher: 'الأساتذة' };
+export type AndroidApp = 'parents' | 'teacher' | 'institute-parents' | 'institute-teacher';
+export const androidApps: Record<AndroidApp, string> = { parents: 'الأهل والطلاب', teacher: 'الأساتذة', 'institute-parents': 'الأهل والطلاب', 'institute-teacher': 'الأساتذة' };
 
 export interface AppRelease {
   app: AndroidApp;
