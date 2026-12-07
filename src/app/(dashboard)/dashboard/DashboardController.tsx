@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { useDashboardOverviewQuery } from '@/src/core/api';
+import { PERMISSIONS, useAuth } from '@/src/core/auth';
 import { createDashboardStore, DashboardContext, DashboardStore } from './store/dashboard.store';
 import { DashboardView } from './ui/DashboardView';
 
@@ -26,11 +27,12 @@ function OverviewSync({ store }: { store: DashboardStore }) {
  */
 export function DashboardController() {
   const [store] = useState(() => createDashboardStore());
+  const { can } = useAuth();
 
   return (
     <DashboardContext.Provider value={store}>
       <OverviewSync store={store} />
-      <DashboardView />
+      <DashboardView canManageAcademicYears={can(PERMISSIONS.academicManage)} />
     </DashboardContext.Provider>
   );
 }

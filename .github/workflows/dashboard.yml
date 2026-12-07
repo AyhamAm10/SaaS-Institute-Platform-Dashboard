@@ -1,0 +1,66 @@
+name: Dashboard CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.20.2'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          DASHBOARD_STANDALONE: '1'
+      - name: Package the standalone build
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp -a public .next/standalone/
+          cp -a .next/static .next/standalone/.next/
+          tar -czf dashboard.tar.gz -C .next/standalone .
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: dashboard
+          path: dashboard.tar.gz
+          retention-days: 7
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: dashboard-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dashboard
+      - name: Send build to the dashboard deployment account
+        env:
+          SSH_KEY: ${{ secrets.DASHBOARD_SSH_KEY }}
+          SSH_HOST: ${{ vars.DASHBOARD_SSH_HOST }}
+          SSH_HOST_KEY: ${{ vars.DASHBOARD_SSH_HOST_KEY }}
+        run: |
+          : "${SSH_KEY:?Set DASHBOARD_SSH_KEY in repository secrets}"
+          : "${SSH_HOST:?Set DASHBOARD_SSH_HOST in repository variables}"
+          : "${SSH_HOST_KEY:?Set DASHBOARD_SSH_HOST_KEY in repository variables}"
+          umask 077
+          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/dashboard_key"
+          printf '%s\n' "$SSH_HOST_KEY" > "$RUNNER_TEMP/dashboard_known_hosts"
+          ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$RUNNER_TEMP/dashboard_known_hosts" \
+            -i "$RUNNER_TEMP/dashboard_key" "jil-dashboard@$SSH_HOST" \
+            "deploy $GITHUB_SHA" < dashboard.tar.gz

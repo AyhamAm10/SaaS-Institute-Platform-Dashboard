@@ -4,6 +4,7 @@ export const overviewLabels = {
   sectionsAction: 'الشعب الدراسية',
   studentsAction: 'سجلات الطلاب',
   noYear: 'لا توجد سنة دراسية حالية بعد. أنشئ سنة دراسية لتظهر الأرقام هنا.',
+  academicYearsAction: 'إدارة السنوات الدراسية',
   loadError: 'تعذّر تحميل أرقام لوحة التحكم',
 
   // KPI cards

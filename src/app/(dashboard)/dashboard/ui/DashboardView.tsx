@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, Center, Group, Loader, Stack } from '@mantine/core';
+import { Alert, Box, Center, Group, Loader, Stack } from '@mantine/core';
 import { IconArrowLeft, IconInfoCircle, IconSchool, IconUsers } from '@tabler/icons-react';
 import { AppButton, AppModule } from '@/src/components/controllers';
 import { useDashboardMirror } from '../store/useDashboardMirror';
@@ -10,13 +10,17 @@ import { DashboardAttendanceCharts } from './DashboardAttendanceCharts';
 import { DashboardFinanceExams } from './DashboardFinanceExams';
 import { DashboardSectionsTable } from './DashboardSectionsTable';
 
+interface DashboardViewProps {
+  canManageAcademicYears: boolean;
+}
+
 /**
  * DashboardView
  *
  * Dashboard home with real numbers of the active branch and year
  * (GET /dashboard/overview). Composition only. ZERO useState hooks.
  */
-export function DashboardView() {
+export function DashboardView({ canManageAcademicYears }: DashboardViewProps) {
   const overview = useDashboardMirror('overview');
   const isLoading = useDashboardMirror('isLoading');
 
@@ -49,7 +53,19 @@ export function DashboardView() {
         <Stack gap={0}>
           {!overview.academicYear && (
             <Alert icon={<IconInfoCircle size={16} />} color="yellow" variant="light" radius="md" mb="md">
-              {labels.noYear}
+              <Group justify="space-between" gap="sm" wrap="wrap">
+                <Box component="span">{labels.noYear}</Box>
+                {canManageAcademicYears && (
+                  <AppButton
+                    href="/academic-years"
+                    variant="outline"
+                    size="xs"
+                    rightSection={<IconArrowLeft size={14} />}
+                  >
+                    {labels.academicYearsAction}
+                  </AppButton>
+                )}
+              </Group>
             </Alert>
           )}
           <DashboardStats />

@@ -1,0 +1,14 @@
+[Unit]
+Description=Jil Next.js dashboard
+
+[Service]
+WorkingDirectory=/var/lib/jil-dashboard/current
+ExecStart=/usr/bin/node server.js
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3108
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
