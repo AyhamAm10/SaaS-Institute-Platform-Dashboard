@@ -22,7 +22,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm test
+      - name: Run unit tests
+        # Node 20 on Linux expects the shell to expand recursive test paths.
+        shell: bash
+        run: |
+          shopt -s globstar nullglob
+          tests=(src/**/__tests__/**/*.test.ts)
+          test "${#tests[@]}" -gt 0
+          npx --no-install tsx --test "${tests[@]}"
       - run: bash -n deploy/install-release.sh
       - run: npm run build
         env:
