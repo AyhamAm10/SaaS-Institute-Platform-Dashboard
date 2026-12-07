@@ -5,11 +5,13 @@ import { publishAppRelease } from '@/src/core/api/app-distribution.api';
 import { AppReleasesQuerySync, appReleasesKey } from './AppReleasesQuerySync';
 import { AppReleasesContext, createAppReleasesStore, emptyReleaseDraft } from './store/app-releases.store';
 import { AppReleasesView } from './ui/AppReleasesView';
+import { validateApkDraft } from './utils/apk-preflight';
 
 export function AppReleasesController() {
   const [store] = useState(createAppReleasesStore);
   const queryClient = useQueryClient();
-  const publish = useMutation({ mutationFn: () => publishAppRelease(store.getState().draft, (progress) => store.setState({ progress })) });
+  const publish = useMutation({ mutationFn: (draft: ReturnType<typeof store.getState>['draft']) =>
+    publishAppRelease(draft, (progress) => store.setState({ progress })) });
 
   const submit = async () => {
     const { pending, draft } = store.getState();
@@ -20,7 +22,12 @@ export function AppReleasesController() {
     }
     store.setState({ pending: true, progress: 0, status: null });
     try {
-      await publish.mutateAsync();
+      const mismatch = await validateApkDraft(draft.file, draft);
+      if (mismatch) {
+        store.setState({ status: { text: mismatch, error: true } });
+        return;
+      }
+      await publish.mutateAsync(draft);
       store.setState({ draft: emptyReleaseDraft, status: { text: 'تم نشر الإصدار', error: false } });
       await queryClient.invalidateQueries({ queryKey: appReleasesKey });
     } catch (error) {
