@@ -22,7 +22,26 @@
 
 # misc
 .DS_Store
+
+# Local deployment credentials and build archive
+.ssh/
+.secrets/
 *.pem
+*.key
+*.p12
+*.pkcs12
+*.pfx
+*.ppk
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+authorized_keys
+known_hosts*
+deploy_key*
+jil-dashboard-ci-*
+jil-dashboard-codex-*
+/dashboard.tar.gz
 
 # debug
 npm-debug.log*
@@ -48,6 +67,7 @@ next-env.d.ts
 /analysis/
 /reports-private/
 /scratch/
+/scratch_*.jsonl
 *-analysis.md
 *-gap-analysis.md
 *-comparison.md
