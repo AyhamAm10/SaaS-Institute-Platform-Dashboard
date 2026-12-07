@@ -23,9 +23,9 @@ export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 previous=$(readlink current || true)
 
 activate() {
-  ln -s "$1" .current-next
-  mv -Tf .current-next current
-  systemctl --user restart jil-dashboard.service
+  ln -s "$1" .current-next &&
+    mv -Tf .current-next current &&
+    systemctl --user restart jil-dashboard.service
 }
 
 if activate "$release" &&
