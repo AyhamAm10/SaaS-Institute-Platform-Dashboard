@@ -48,6 +48,7 @@ export async function listAppReleases(): Promise<AppReleaseHistory[]> {
 export async function publishAppRelease(draft: ReleaseDraft, onProgress: (progress: number) => void): Promise<void> {
   const { file, ...metadata } = draft;
   if (!file) return;
+  await apiClient.get('/app-releases/readiness', { params: { app: draft.app } });
   const form = new FormData();
   for (const [key, value] of Object.entries(metadata)) form.append(key, value);
   form.append('file', file);
