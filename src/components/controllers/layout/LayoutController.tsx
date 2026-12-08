@@ -66,7 +66,7 @@ export function LayoutController({
   };
 
   return (
-    <AppThemeProvider brand={isSuperAdmin ? null : user?.institute}>
+    <AppThemeProvider brand={user?.institute}>
     <LayoutContext.Provider value={store}>
       {/* Keyed by role: the sidebar store is created once per menu */}
       <SidebarController key={`${user?.role ?? 'guest'}:${instituteCode ?? ''}`} {...resolvedSidebarProps}>

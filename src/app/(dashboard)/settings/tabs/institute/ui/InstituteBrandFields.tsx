@@ -16,6 +16,7 @@ interface Props {
 export function InstituteBrandFields({ canManage, onUploadLogo, onCopyDownloadLink }: Props) {
   const form = useInstituteTabMirror('form');
   const profile = useInstituteTabMirror('profile');
+  const isPlatform = profile?.code === 'PLATFORM';
   const setField = useInstituteTabMirror('setFormField');
   const submitting = useInstituteTabMirror('isSubmitting');
   return (
@@ -24,7 +25,7 @@ export function InstituteBrandFields({ canManage, onUploadLogo, onCopyDownloadLi
         <Group justify="space-between">
           <Group>
             <BrandMark logoUrl={form.logoUrl} code={profile?.code} />
-            <Title order={3} size="h4">هوية المعهد</Title>
+            <Title order={3} size="h4">{isPlatform ? 'هوية المنصة' : 'هوية المعهد'}</Title>
           </Group>
           {canManage && (
             <AppButton variant="outline" onClick={() => {
@@ -46,8 +47,12 @@ export function InstituteBrandFields({ canManage, onUploadLogo, onCopyDownloadLi
           <AppInput label="اللون المميّز" placeholder={platformBrand.secondaryColor} value={form.secondaryColor} disabled={!canManage}
             onChange={(value) => setField('secondaryColor', inputText(value))} />
         </SimpleGrid>
-        <Text size="sm" c="dimmed">تظهر الهوية في لوحة التحكم وتطبيقي المعهد وصفحة التنزيل بعد حفظ التغييرات.</Text>
-        {canManage && profile && (
+        <Text size="sm" c="dimmed">
+          {isPlatform
+            ? 'تظهر هذه الهوية في لوحة تحكم المنصة بعد الحفظ.'
+            : 'تظهر الهوية في لوحة التحكم وتطبيقي المعهد وصفحة التنزيل بعد حفظ التغييرات.'}
+        </Text>
+        {canManage && profile && !isPlatform && (
           <Group>
             <AppButton href={instituteDownloadPath(profile.code)}>صفحة تنزيل التطبيقات</AppButton>
             <AppButton variant="outline" onClick={() => void onCopyDownloadLink()}>نسخ رابط التنزيل</AppButton>
