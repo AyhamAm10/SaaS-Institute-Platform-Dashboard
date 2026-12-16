@@ -30,6 +30,7 @@ export const FEATURE_LABELS: Record<FeatureKey, { title: string; description: st
     description: 'استقبال طلبات تسجيل الطلاب عبر رابط عام',
   },
   PARENTS_APP: { title: 'تطبيق الأهل', description: 'متابعة الأهالي لحضور وعلامات وأقساط أبنائهم' },
+  LOCATION_TRACKING: { title: 'مشاركة الموقع', description: 'عرض موقع الأبناء للعائلة وموقع المدرّس لإدارة المعهد بإذن صاحب الجهاز' },
   STUDENTS_APP: { title: 'تطبيق الطلاب', description: 'وصول الطلاب إلى برنامجهم وعلاماتهم' },
   ACCOUNTING: { title: 'نظام المحاسبة', description: 'الصناديق والمصروفات والقيود والتقارير المالية' },
 };

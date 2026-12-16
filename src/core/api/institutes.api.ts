@@ -67,6 +67,7 @@ export type FeatureKey =
   | 'SMS'
   | 'ONLINE_REGISTRATION'
   | 'PARENTS_APP'
+  | 'LOCATION_TRACKING'
   | 'STUDENTS_APP'
   | 'ACCOUNTING';
 

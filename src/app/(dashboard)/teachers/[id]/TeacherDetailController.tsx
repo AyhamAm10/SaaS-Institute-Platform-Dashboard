@@ -1,6 +1,8 @@
 'use client';
 
-import { Center, Loader, Text } from '@mantine/core';
+import { UserRole } from '@/src/core/api/types';
+import { TeacherLocationController } from './TeacherLocationController';
+import { Center, Group, Loader, Text } from '@mantine/core';
 import { IconCalendarTime, IconCertificate, IconInfoCircle, IconSchool, IconUserStar } from '@tabler/icons-react';
 import { AppButton, StatusBadge } from '@/src/components/controllers';
 import { DetailPage, type DetailPageTab } from '@/src/components/controllers/detail-page';
@@ -30,7 +32,7 @@ function TeacherSectionsController({ teacherId }: { teacherId: number }) {
  */
 export function TeacherDetailController({ teacherId }: { teacherId: number }) {
   const { data: teacher, isLoading } = useTeacherDetailsQuery(teacherId);
-  const { can } = useAuth();
+  const { can, user } = useAuth();
 
   if (isLoading)
     return (
@@ -85,11 +87,16 @@ export function TeacherDetailController({ teacherId }: { teacherId: number }) {
       }
       breadcrumbs={[{ label: labels.list, href: '/teachers' }, { label: teacher.user.fullName }]}
       actions={
-        can(PERMISSIONS.staffManage) && (
-          <AppButton variant="outline" href="/settings?tab=accounts">
-            {labels.manageAccount}
-          </AppButton>
-        )
+        <Group gap="xs">
+          {user?.role === UserRole.INSTITUTE_ADMIN && (
+            <TeacherLocationController teacherId={teacher.id} name={teacher.user.fullName} active={teacher.isActive} />
+          )}
+          {can(PERMISSIONS.staffManage) && (
+            <AppButton variant="outline" href="/settings?tab=accounts">
+              {labels.manageAccount}
+            </AppButton>
+          )}
+        </Group>
       }
       tabs={tabs}
     />
