@@ -81,6 +81,7 @@ export function toPaymentPayload(form: PaymentForm, contract: Contract): Payment
     amount: Number(form.amount),
     currency: form.currency,
     exchangeRate: sameCurrency ? undefined : Number(form.exchangeRate),
+    ...(form.walletId ? { walletId: Number(form.walletId) } : {}),
     paymentMethod: form.paymentMethod,
     note: form.note.trim() || undefined,
   };

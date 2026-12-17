@@ -91,6 +91,9 @@ export function TeacherDetailController({ teacherId }: { teacherId: number }) {
           {user?.role === UserRole.INSTITUTE_ADMIN && (
             <TeacherLocationController teacherId={teacher.id} name={teacher.user.fullName} active={teacher.isActive} />
           )}
+          {can(PERMISSIONS.accountingView) && (
+            <AppButton variant="outline" href={'/accounting?person=' + teacher.userId}>المستحقات</AppButton>
+          )}
           {can(PERMISSIONS.staffManage) && (
             <AppButton variant="outline" href="/settings?tab=accounts">
               {labels.manageAccount}

@@ -11,6 +11,8 @@ export const PERMISSIONS = {
   studentsManage: 'students.manage',
   attendanceView: 'attendance.view',
   attendanceManage: 'attendance.manage',
+  accountingView: 'accounting.view',
+  accountingManage: 'accounting.manage',
   feesView: 'fees.view',
   feesManage: 'fees.manage',
   examsView: 'exams.view',

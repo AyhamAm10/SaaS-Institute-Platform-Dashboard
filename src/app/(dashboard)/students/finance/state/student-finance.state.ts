@@ -36,6 +36,7 @@ export interface PaymentForm {
   amount: string;
   currency: Currency;
   exchangeRate: string;
+  walletId?: string;
   paymentMethod: PaymentMethod;
   note: string;
 }

@@ -1,3 +1,4 @@
+import { WalletQuerySync } from '@/src/app/(dashboard)/accounting/WalletQuerySync';
 import { Alert, Group, Stack, Text } from '@mantine/core';
 import { IconAlertCircle, IconCash } from '@tabler/icons-react';
 import { AppButton, AppInput, AppModal, AppSelect } from '@/src/components/controllers';
@@ -9,6 +10,7 @@ import { familyDetailLabels as labels } from '../static-data/family-detail.data'
 export interface FamilyPaymentValues {
   /** Amount typed per contract id. */
   amounts: Record<number, string>;
+  walletId?: string;
   method: PaymentMethod;
   note: string;
 }
@@ -83,8 +85,9 @@ export function FamilyPaymentModal({
             label={labels.method}
             data={PAYMENT_METHOD_OPTIONS}
             value={values.method}
-            onChange={(v: string | null) => v && onChange({ method: v as PaymentMethod })}
+            onChange={(v: string | null) => v && onChange({ method: v as PaymentMethod, walletId: '' })}
           />
+          <WalletQuerySync method={values.method} value={values.walletId} change={v => onChange({ walletId:v })} />
           <AppInput label={labels.note} value={values.note} onChange={(e: unknown) => onChange({ note: inputText(e) })} />
         </Stack>
       </AppModal.Content>

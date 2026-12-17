@@ -103,6 +103,7 @@ export const defaultNavigationConfig: NavItem[] = [
     label: 'المالية والأقساط',
     icon: IconCash,
     subItems: [
+      { key: 'accounting', label: 'أموال الفرع', href: '/accounting', permission: PERMISSIONS.accountingView },
       { key: 'payments', label: 'الدفعات والإيصالات', href: '/payments', permission: PERMISSIONS.feesView },
       { key: 'overdue-installments', label: 'الأقساط المتأخرة', href: '/overdue-installments', permission: PERMISSIONS.feesView },
     ],

@@ -88,6 +88,7 @@ export interface UpdateContractPayload {
 }
 
 export interface PaymentPayload {
+  walletId?: number;
   amount: number;
   currency?: Currency;
   exchangeRate?: number;
@@ -314,6 +315,7 @@ export interface FamilyOpenContract {
 }
 
 export interface FamilyPaymentPayload {
+  walletId?: number;
   payments: { contractId: number; amount: number }[];
   paymentMethod?: PaymentMethod;
   note?: string;

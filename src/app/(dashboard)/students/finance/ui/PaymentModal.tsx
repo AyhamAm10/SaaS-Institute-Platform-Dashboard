@@ -1,5 +1,6 @@
 'use client';
 
+import { WalletQuerySync } from '@/src/app/(dashboard)/accounting/WalletQuerySync';
 import { Alert, SimpleGrid, Stack, Text } from '@mantine/core';
 import { IconAlertCircle, IconCash } from '@tabler/icons-react';
 import { AppButton, AppInput, AppModal, AppSelect, AppSurface } from '@/src/components/controllers';
@@ -62,9 +63,10 @@ export function PaymentModal({ onSubmit }: { onSubmit: () => Promise<void> }) {
               label={labels.method}
               data={PAYMENT_METHOD_OPTIONS}
               value={form.paymentMethod}
-              onChange={(v: string | null) => setField('paymentMethod', (v ?? 'CASH') as PaymentMethod)}
+              onChange={(v: string | null) => { setField('walletId', ''); setField('paymentMethod', (v ?? 'CASH') as PaymentMethod); }}
             />
           </SimpleGrid>
+          <WalletQuerySync method={form.paymentMethod} value={form.walletId} change={v => setField('walletId',v)} />
           <AppInput label={labels.note} value={form.note} onChange={(e: unknown) => setField('note', inputText(e))} />
 
           {preview?.applied != null && (

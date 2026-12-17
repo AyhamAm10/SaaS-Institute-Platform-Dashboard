@@ -44,6 +44,7 @@ export function FamilyFinanceController({ familyId }: { familyId: number }) {
     try {
       const receipts = await pay.mutateAsync({
         payments: lines.map((l) => ({ contractId: l.contract.contractId, amount: l.amount })),
+        ...(values.walletId ? { walletId: Number(values.walletId) } : {}),
         paymentMethod: values.method,
         note: values.note.trim() || undefined,
       });
