@@ -30,7 +30,7 @@ export function Slip() {
       <Divider />
       {e.lines.map((l,i) => <Group key={i} justify="space-between">
         <Text>{s.wallets.find(w => w.id === l.wallet)?.label ?? accounts[l.account]}</Text>
-        <Text dir="ltr" fw={700}>{money(l.amount,l.currency)}</Text>
+        <Text dir="ltr" fw={600}>{money(l.amount,l.currency)}</Text>
       </Group>)}
       <Group>
         <AppFilePicker label="إرفاق فاتورة" accept=".pdf,.jpg,.jpeg,.png,.webp" disabled={pending}
@@ -45,5 +45,7 @@ export function Slip() {
       {manager && !!e.lines.length && !e.reversed && !e.reverses && !['TUITION','REFUND'].includes(e.kind) &&
         <AppButton variant="outline" onClick={() => begin('REVERSE',e.id)}>عكس الحركة</AppButton>}
       <AppButton onClick={() => window.print()}>طباعة السند</AppButton>
-    </AppModal.FooterEnd></AppModal>;
+    </AppModal.FooterEnd>
+    </AppModal.Footer>
+  </AppModal>;
 }

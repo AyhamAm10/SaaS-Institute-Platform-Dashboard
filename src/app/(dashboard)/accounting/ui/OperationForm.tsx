@@ -75,5 +75,7 @@ export function OperationForm({ submit }: { submit: () => void }) {
     <AppModal.Footer><AppModal.FooterEnd>
       <AppButton variant="outline" onClick={close} disabled={busy}>إلغاء</AppButton>
       <AppButton onClick={submit} loading={busy}>{confirming ? 'تأكيد وحفظ' : 'مراجعة الحركة'}</AppButton>
-    </AppModal.FooterEnd></AppModal>;
+    </AppModal.FooterEnd>
+    </AppModal.Footer>
+  </AppModal>;
 }
