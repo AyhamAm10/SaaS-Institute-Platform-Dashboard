@@ -51,7 +51,7 @@ function TeacherMap({ teacherId, name, scope, close, disabled }: {
                 style={{ border: 0, borderRadius: 'var(--mantine-radius-md)' }} />
             </AspectRatio>
             <Text size="sm" c="dimmed">
-              {Date.now() - point.capturedAt > 180000 ? 'آخر موقع معروف، قد يكون تغيّر منذ' : 'آخر تحديث'} {new Date(point.capturedAt).toLocaleString('ar')} · دقّة تقريبية ±{Math.ceil(point.accuracy)} م
+              {query.dataUpdatedAt - point.capturedAt > 180000 ? 'آخر موقع معروف، قد يكون تغيّر منذ' : 'آخر تحديث'} {new Date(point.capturedAt).toLocaleString('ar')} · دقّة تقريبية ±{Math.ceil(point.accuracy)} م
             </Text>
           </Stack>}
       </AppModal.Content>
