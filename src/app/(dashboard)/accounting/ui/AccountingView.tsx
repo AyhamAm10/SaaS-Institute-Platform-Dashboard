@@ -37,14 +37,14 @@ export function AccountingView({ submit }: { submit: () => void }) {
     </Stack></Paper>}
     {snapshot && book && <>
       <Group justify="space-between">
-        <Text fw={700}>الأرصدة حتى {snapshot.to}</Text>
+        <Text fw={600}>الأرصدة حتى {snapshot.to}</Text>
         <Text size="sm" c="dimmed">الدولار · {snapshot.rate ? money(snapshot.rate, 'SYP') : 'غير محدد'}
           {book.closedThrough && ' · مغلق حتى ' + book.closedThrough}</Text>
       </Group>
       <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }}>
         {snapshot.wallets.map(w => <Paper key={w.id} p="lg" radius="lg" withBorder>
           <Group justify="space-between"><Text fw={600}>{w.label}</Text><IconWallet size={20} /></Group>
-          {w.balances.map(b => <Text key={b.currency} size="xl" fw={700} mt="xs" dir="ltr" ta="right">
+          {w.balances.map(b => <Text key={b.currency} size="xl" fw={600} mt="xs" dir="ltr" ta="right">
             {money(b.amount, b.currency)}</Text>)}
         </Paper>)}
       </SimpleGrid>

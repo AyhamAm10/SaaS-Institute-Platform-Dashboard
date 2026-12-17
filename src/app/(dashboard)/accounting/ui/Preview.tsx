@@ -31,6 +31,6 @@ export function Preview() {
       المتبقي للشهر · {money(p.months.find(m => m.month === d.period)?.due ?? 0,p.currency)}
       {' · '}سلفة غير مسوّاة · {money(p.advance,p.currency)}</Text>)}
     {d.kind === 'SALARY' && agreement && mode && mode !== 'MANUAL' &&
-      <Text fw={700}>{modes[mode]} · المبلغ المتوقع {money(agreement.currency === 'SYP' ? Math.round(wage) : wage,agreement.currency)}</Text>}
+      <Text fw={600}>{modes[mode]} · المبلغ المتوقع {money(agreement.currency === 'SYP' ? Math.round(wage) : wage,agreement.currency)}</Text>}
   </Stack></Paper>;
 }
