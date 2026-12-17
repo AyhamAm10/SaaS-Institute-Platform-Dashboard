@@ -13,6 +13,7 @@ export interface Exam {
   examTypeId: number | null;
   title: string;
   examDate: string;
+  weight?: number | string;
   maxMark: string | number;
   passMark: string | number;
   section: { id: number; name: string; academicYearId: number };
@@ -30,6 +31,7 @@ export interface ExamPayload {
   examTypeId?: number | null;
   title: string;
   examDate: string;
+  weight?: number;
   maxMark: number;
   passMark: number;
   /** Administration only: a teacher's request carrying it is refused (403). */
@@ -50,6 +52,7 @@ export interface ExamsQuery {
 }
 
 export interface ExamSheetRow {
+  finalMark?: number | null; subjectMax?: number; contribution?: number | null;
   student: { id: number; fullName: string; familyName: string | null };
   /** False for a student who has a mark but no longer studies the subject here. */
   eligible: boolean;
@@ -92,7 +95,7 @@ export interface StudentResults {
       examType: { id: number; name: string } | null;
     };
   }[];
-  subjects: { subjectId: number; subjectName: string; exams: number; averagePercent: number | null }[];
+  subjects: { sectionId?: number; finalMark?: number | null; subjectMax?: number; subjectId: number; subjectName: string; exams: number; averagePercent: number | null }[];
 }
 
 // ── API functions ───────────────────────────────────────────────────────────

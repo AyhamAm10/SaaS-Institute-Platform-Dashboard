@@ -7,6 +7,7 @@ import { sectionDetailLabels as labels } from '../static-data/section-detail.dat
 export interface AssignValues {
   subjectId: string | null;
   teacherId: string | null;
+  subjectMax: string;
   periods: string;
 }
 
@@ -56,6 +57,8 @@ export function SectionAssignBar({ values, subjectOptions, teacherOptions, error
           onChange={(e: unknown) => onChange({ periods: inputText(e) })}
           w={100}
         />
+        <AppInput type="number" label="العلامة النهائية" w={130} value={values.subjectMax}
+          onChange={(e: unknown) => onChange({ subjectMax: inputText(e) })} />
         <AppButton leftSection={<IconPlus size={16} />} onClick={onSubmit} loading={isSubmitting}>
           {labels.addSubject}
         </AppButton>

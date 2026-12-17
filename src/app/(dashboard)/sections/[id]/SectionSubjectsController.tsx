@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import {
   getApiErrorMessage,
+  useUpdateSectionSubjectMutation,
   useAssignSubjectToSectionMutation,
   useRemoveSubjectFromSectionMutation,
   useSectionSubjectsQuery,
@@ -14,7 +15,7 @@ import { sectionDetailLabels as labels } from './static-data/section-detail.data
 import { type AssignValues, SectionAssignBar } from './ui/SectionAssignBar';
 import { SectionSubjectsTab } from './ui/SectionSubjectsTab';
 
-const EMPTY: AssignValues = { subjectId: null, teacherId: null, periods: '2' };
+const EMPTY: AssignValues = { subjectId: null, teacherId: null, periods: '2', subjectMax: '100' };
 
 interface Props {
   sectionId: number;
@@ -37,6 +38,17 @@ export function SectionSubjectsController({ sectionId, academicBranchId }: Props
     { limit: 100, academicBranchId, subjectId: Number(values.subjectId ?? 0), isActive: true },
     { enabled: canManage && Boolean(values.subjectId) },
   );
+  const [scores, setScores] = useState<Record<number,string>>({});
+  const update = useUpdateSectionSubjectMutation();
+  const saveMax = async (subjectId:number) => {
+    const subjectMax = Number(scores[subjectId]);
+    if (!(subjectMax > 0)) return setError('أدخل علامة نهائية أكبر من صفر');
+    setError(null);
+    try {
+      await update.mutateAsync({sectionId,subjectId,payload:{subjectMax}});
+      setScores(previous => { const next = {...previous}; delete next[subjectId]; return next; });
+    } catch (err) { setError(getApiErrorMessage(err, labels.assignError)); }
+  };
   const assign = useAssignSubjectToSectionMutation();
   const remove = useRemoveSubjectFromSectionMutation();
 
@@ -48,6 +60,7 @@ export function SectionSubjectsController({ sectionId, academicBranchId }: Props
         sectionId,
         payload: {
           subjectId: Number(values.subjectId),
+          subjectMax: Number(values.subjectMax),
           weeklyPeriods: Number(values.periods) || 1,
           teacherId: values.teacherId ? Number(values.teacherId) : null,
         },
@@ -61,6 +74,10 @@ export function SectionSubjectsController({ sectionId, academicBranchId }: Props
   const planned = new Set((plan.data ?? []).map((p) => p.subjectId));
   return (
     <SectionSubjectsTab
+      scores={scores}
+      onScore={(id,value) => setScores(previous => ({...previous,[id]:value}))}
+      onSaveMax={canManage ? saveMax : undefined}
+      savingMax={update.isPending}
       plan={plan.data ?? []}
       isLoading={plan.isLoading}
       onRemove={

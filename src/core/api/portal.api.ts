@@ -104,8 +104,10 @@ export interface PortalTimetable {
 }
 
 export interface PortalResults {
+  /** Weighted per section and subject. */
   averagePercent: number | null;
   subjects: {
+    sectionId?: number; finalMark?: number | null; subjectMax?: number;
     subjectId: number;
     subject: string;
     averagePercent: number | null;

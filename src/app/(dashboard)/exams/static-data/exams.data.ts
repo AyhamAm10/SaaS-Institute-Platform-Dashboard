@@ -36,6 +36,7 @@ export const examsLabels = {
   examType: 'نوع المذاكرة',
   examTitle: 'العنوان',
   examDate: 'التاريخ',
+  weight: 'وزن التقييم في المحصّلة',
   maxMark: 'العلامة العظمى',
   passMark: 'علامة النجاح',
   lockedHint: 'لا يمكن تغيير الشعبة أو المادة بعد الإنشاء.',

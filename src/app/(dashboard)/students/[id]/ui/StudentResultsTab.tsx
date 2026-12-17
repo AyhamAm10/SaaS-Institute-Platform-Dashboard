@@ -31,14 +31,14 @@ export function StudentResultsTab({ results, isLoading }: { results: StudentResu
       </Text>
       <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="sm">
         {results.subjects.map((s) => (
-          <AppSurface key={s.subjectId} level={2} radius="md" padding="sm">
+          <AppSurface key={s.sectionId + '-' + s.subjectId} level={2} radius="md" padding="sm">
             <Text size="sm" fw={500}>
               {s.subjectName}
             </Text>
             <Text size="xs" c="var(--app-text-muted)">
               {labels.averageOf(s.exams)}
             </Text>
-            <Text fw={600}>{s.averagePercent === null ? '—' : `${s.averagePercent}%`}</Text>
+            <Text fw={600}>{s.finalMark != null && `المحصّلة ${s.finalMark} من ${s.subjectMax} · `}{s.averagePercent === null ? '—' : `${s.averagePercent}%`}</Text>
             {s.averagePercent !== null && <Progress value={s.averagePercent} size="sm" radius="xl" />}
           </AppSurface>
         ))}

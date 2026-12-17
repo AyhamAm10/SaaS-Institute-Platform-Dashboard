@@ -108,6 +108,9 @@ export function MarkSheetView({ onSave }: { onSave: () => Promise<void> }) {
                       <Text component={Link} href={`/students/${row.student.id}`} size="sm" fw={500} c="inherit">
                         {row.student.fullName}
                       </Text>
+                      {row.finalMark != null && <Text size="xs" c="dimmed">
+                        المحصّلة {row.finalMark} من {row.subjectMax} · مساهمة التقييم {row.contribution ?? '—'}
+                      </Text>}
                       {!row.eligible && (
                         <Text size="xs" c="var(--app-text-muted)">
                           {labels.notEligible}

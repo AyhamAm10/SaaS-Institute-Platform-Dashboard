@@ -26,7 +26,7 @@ export function ResultsTab() {
       <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="md">
         <InfoTile label={labels.overall} value={percentText(slot.data?.averagePercent)} icon={<IconChartBar size={20} />} tone="brand" />
         {subjects.map((s) => (
-          <InfoTile key={s.subjectId} label={s.subject} value={percentText(s.averagePercent)} tone="neutral" />
+          <InfoTile key={s.sectionId + '-' + s.subjectId} label={s.finalMark == null ? s.subject : s.subject + ' · ' + s.finalMark + ' من ' + s.subjectMax} value={percentText(s.averagePercent)} tone="neutral" />
         ))}
       </SimpleGrid>
       {upcoming.length > 0 && (

@@ -105,6 +105,8 @@ export function ExamDrawer({ onSubmit, canSupervise = false }: { onSubmit: () =>
               error={errors.maxMark}
               required
             />
+            <AppInput type="number" label={labels.weight} value={form.weight ?? '1'}
+              onChange={(e: unknown) => setField('weight', inputText(e))} error={errors.weight} />
             <AppInput
               type="number"
               label={labels.passMark}

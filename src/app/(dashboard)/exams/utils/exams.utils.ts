@@ -15,6 +15,7 @@ export interface ExamForm {
   examTypeId: string | null;
   title: string;
   examDate: string;
+  weight?: string;
   maxMark: string;
   passMark: string;
   needsSupervision: boolean;
@@ -27,6 +28,7 @@ export const EMPTY_EXAM_FORM: ExamForm = {
   examTypeId: null,
   title: '',
   examDate: '',
+  weight: '1',
   maxMark: '100',
   passMark: '50',
   needsSupervision: false,
@@ -40,6 +42,7 @@ export function examFormFrom(exam: Exam): ExamForm {
     examTypeId: exam.examTypeId ? String(exam.examTypeId) : null,
     title: exam.title,
     examDate: exam.examDate.slice(0, 10),
+    weight: String(Number(exam.weight ?? 1)),
     maxMark: String(Number(exam.maxMark)),
     passMark: String(Number(exam.passMark)),
     needsSupervision: exam.needsSupervision,
@@ -54,6 +57,7 @@ export function validateExamForm(form: ExamForm, isCreate: boolean): Partial<Rec
   if (isCreate && !form.subjectId) errors.subjectId = 'المادة مطلوبة';
   if (!form.title.trim()) errors.title = 'العنوان مطلوب';
   if (!form.examDate) errors.examDate = 'التاريخ مطلوب';
+  if (!/^\d+(?:\.\d{1,2})?$/.test(form.weight ?? '1') || Number(form.weight ?? 1) <= 0) errors.weight = 'أدخل وزناً موجباً بمنزلتين عشريتين كحد أقصى';
   const max = Number(form.maxMark);
   const pass = Number(form.passMark);
   if (!(max > 0)) errors.maxMark = 'العلامة العظمى يجب أن تكون أكبر من صفر';
@@ -70,6 +74,7 @@ export function toExamPayload(form: ExamForm, canSupervise = false): ExamPayload
     examTypeId: form.examTypeId ? Number(form.examTypeId) : null,
     title: form.title.trim(),
     examDate: form.examDate,
+    weight: Number(form.weight ?? 1),
     maxMark: Number(form.maxMark),
     passMark: Number(form.passMark),
   };
@@ -82,6 +87,7 @@ export function toUpdateExamPayload(form: ExamForm, canSupervise = false): Updat
     examTypeId: payload.examTypeId,
     title: payload.title,
     examDate: payload.examDate,
+    weight: payload.weight,
     maxMark: payload.maxMark,
     passMark: payload.passMark,
   };

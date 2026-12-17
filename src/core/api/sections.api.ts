@@ -93,6 +93,7 @@ export interface SectionSubjectItem {
   sectionId: number;
   subjectId: number;
   teacherId?: number | null;
+  subjectMax?: number | string;
   weeklyPeriods: number;
   createdAt: string;
   subject: {
@@ -113,11 +114,13 @@ export interface SectionSubjectItem {
 
 export interface AssignSubjectPayload {
   subjectId: number;
+  subjectMax?: number;
   weeklyPeriods?: number;
   teacherId?: number | null;
 }
 
 export interface UpdateSectionSubjectPayload {
+  subjectMax?: number;
   weeklyPeriods?: number;
   teacherId?: number | null;
 }
