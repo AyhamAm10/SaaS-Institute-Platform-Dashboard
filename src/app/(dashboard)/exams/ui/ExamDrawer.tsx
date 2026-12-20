@@ -105,7 +105,7 @@ export function ExamDrawer({ onSubmit, canSupervise = false }: { onSubmit: () =>
               error={errors.maxMark}
               required
             />
-            <AppInput type="number" label={labels.weight} value={form.weight ?? '1'}
+            <AppInput type="number" step={0.01} label={form.legacyWeight && form.weight === form.legacyWeight ? labels.legacyWeight : labels.weight} value={form.weight ?? '1'}
               onChange={(e: unknown) => setField('weight', inputText(e))} error={errors.weight} />
             <AppInput
               type="number"

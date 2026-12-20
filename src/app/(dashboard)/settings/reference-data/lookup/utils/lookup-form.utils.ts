@@ -24,6 +24,10 @@ export function validateLookupForm(fields: LookupFieldConfig[], form: LookupForm
   const errors: Record<string, string> = {};
   for (const field of fields) {
     const value = form[field.name];
+    if (field.name === 'weight' && (!/^\d+(?:\.\d{1,2})?$/.test(String(value)) || Number(value) <= 0 || Number(value) > 100)) {
+      errors[field.name] = 'أدخل نسبة من 0.01 إلى 100';
+      continue;
+    }
     if (field.required && (value === null || String(value).trim() === '')) {
       errors[field.name] = `يرجى إدخال ${field.label}`;
     }

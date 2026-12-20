@@ -16,7 +16,7 @@ export interface LookupItem {
 
 export type City = LookupItem;
 export type KnowWay = LookupItem;
-export type ExamType = LookupItem;
+export interface ExamType extends LookupItem { weight?: number | string }
 
 export interface School extends LookupItem {
   cityId?: number | null;

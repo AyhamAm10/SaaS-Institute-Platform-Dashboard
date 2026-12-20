@@ -68,7 +68,7 @@ export function getExamsColumns(
       title: labels.colMarks,
       exportValue: (e) => `${Number(e.maxMark)} / ${Number(e.passMark)}`,
       exportKind: 'text',
-      render: (e) => `${Number(e.maxMark)} / ${Number(e.passMark)} · الوزن ${Number(e.weight ?? 1)}`,
+      render: (e) => `${Number(e.maxMark)} / ${Number(e.passMark)} · الوزن ${Number(e.weight ?? 1)}${Number(e.weight ?? 1) > 100 ? '' : '%'}`,
     },
     {
       key: 'supervision',

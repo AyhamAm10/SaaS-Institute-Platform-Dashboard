@@ -35,12 +35,16 @@ function useSectionOptions(enabled: boolean) {
  * absence, with the student already fixed. The same mutations as the
  * section and attendance screens.
  */
-export function StudentQuickActionsController({ studentId }: { studentId: number }) {
+export function StudentQuickActionsController({ studentId, studentName, onEnrollmentClose }: {
+  studentId: number;
+  studentName?: string;
+  onEnrollmentClose?: () => void;
+}) {
   const { can, user } = useAuth();
   const queryClient = useQueryClient();
   const enrollMutation = useEnrollStudentsMutation();
   const excuseMutation = useExcuseMutation();
-  const [kind, setKind] = useState<StudentActionKind | null>(null);
+  const [kind, setKind] = useState<StudentActionKind | null>(onEnrollmentClose ? 'enroll' : null);
   const [values, setValues] = useState<StudentActionValues>(EMPTY);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -68,34 +72,38 @@ export function StudentQuickActionsController({ studentId }: { studentId: number
         await excuseMutation.mutateAsync({ studentId, date: values.date, note: values.note.trim() || undefined });
       }
       await queryClient.invalidateQueries({ queryKey: studentsKeys.detail(studentId) });
-      setKind(null);
+      if (onEnrollmentClose) {
+        void queryClient.invalidateQueries({ queryKey: studentsKeys.lists() });
+        onEnrollmentClose();
+      } else setKind(null);
     } catch (err: unknown) {
       setError(getApiErrorMessage(err, labels.actionError));
     } finally {
       setIsSubmitting(false);
     }
-  }, [kind, values, studentId, enrollMutation, excuseMutation, queryClient]);
+  }, [kind, values, studentId, enrollMutation, excuseMutation, queryClient, onEnrollmentClose]);
 
   return (
     <>
-      {can(PERMISSIONS.studentsManage) && (
+      {!onEnrollmentClose && can(PERMISSIONS.studentsManage) && (
         <AppButton variant="outline" leftSection={<IconSchool size={16} />} onClick={() => open('enroll')}>
           {labels.enrollAction}
         </AppButton>
       )}
-      {can(PERMISSIONS.attendanceManage) && (
+      {!onEnrollmentClose && can(PERMISSIONS.attendanceManage) && (
         <AppButton variant="outline" leftSection={<IconCalendarOff size={16} />} onClick={() => open('excuse')}>
           {labels.excuseAction}
         </AppButton>
       )}
       <StudentActionModal
+        studentName={studentName}
         kind={kind}
         values={values}
         sectionOptions={sectionOptions}
         error={error}
         isSubmitting={isSubmitting}
         onChange={(patch) => setValues((v) => ({ ...v, ...patch }))}
-        onClose={() => setKind(null)}
+        onClose={onEnrollmentClose ?? (() => setKind(null))}
         onSubmit={submit}
       />
     </>

@@ -7,7 +7,7 @@ export const sectionDetailLabels = {
   tabSubjects: 'المواد والمعلمون',
   tabTimetable: 'البرنامج الأسبوعي',
   tabAttendance: 'الحضور',
-  tabExams: 'المذاكرات',
+  tabExams: 'الاختبارات',
   tabFinance: 'المالية',
   students: 'الطلاب',
   subjects: 'المواد',

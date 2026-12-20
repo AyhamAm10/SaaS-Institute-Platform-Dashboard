@@ -9,7 +9,7 @@ import { formatDate } from '@/src/core/format';
 const KIND_LABELS: Record<string, string> = {
   'student-statement': 'كشف حساب طالب',
   'student-transcript': 'كشف علامات طالب',
-  'exam-results': 'كشف علامات مذاكرة',
+  'exam-results': 'كشف علامات اختبار',
   receipt: 'إيصال دفع',
 };
 

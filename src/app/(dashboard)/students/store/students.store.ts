@@ -50,6 +50,9 @@ export function createStudentsStore(): StudentsStore {
     isLoadingDeletionReport: false,
     deleteError: null,
     isDeleting: false,
+    enrollmentStudent: null,
+    openEnrollment: (enrollmentStudent) => set({ enrollmentStudent }),
+    closeEnrollment: () => set({ enrollmentStudent: null }),
     financeStudent: null,
     overview: null,
 

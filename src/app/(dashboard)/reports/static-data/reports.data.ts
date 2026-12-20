@@ -57,7 +57,7 @@ export const CATEGORY_ORDER: ReportCategory[] = ['student', 'finance', 'attendan
 export const PARAM_LABELS: Record<ReportParamKind, string> = {
   student: 'الطالب',
   section: 'الشعبة',
-  exam: 'المذاكرة',
+  exam: 'الاختبار',
   teacher: 'المدرّس',
   date: 'اليوم',
   from: 'من تاريخ',

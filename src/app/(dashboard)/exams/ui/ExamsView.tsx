@@ -85,7 +85,7 @@ export function ExamsView({ onSubmit, onConfirmDelete, access }: ExamsViewProps)
   const columns = useMemo(() => getExamsColumns(openEdit, openDelete, access), [openEdit, openDelete, access]);
 
   return (
-    <AppModule exportTitle="المذاكرات">
+    <AppModule exportTitle="الاختبارات">
       {!locked && <ExamsOverview />}
 
       <AppModule.Table>
@@ -108,7 +108,7 @@ export function ExamsView({ onSubmit, onConfirmDelete, access }: ExamsViewProps)
           onSearchChange={setSearch}
         >
           <DataModuleController.Header>
-            <DataModuleController.Title icon={<IconClipboardList size={20} />} badgeLabel="مذاكرة" />
+            <DataModuleController.Title icon={<IconClipboardList size={20} />} badgeLabel="اختبار" />
             <DataModuleController.Actions>
               {access.canManage && (
                 <AppButton leftSection={<IconPlus size={16} />} onClick={openCreate}>

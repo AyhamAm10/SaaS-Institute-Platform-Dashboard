@@ -68,7 +68,9 @@ export function LookupFieldInput({ field }: { field: LookupFieldConfig }) {
       onChange={(val: string | number) => setField(field.name, val === '' ? null : val)}
       error={error || undefined}
       required={field.required}
-      min={field.type === 'number' ? 0 : undefined}
+      min={field.name === 'weight' ? 0.01 : field.type === 'number' ? 0 : undefined}
+      max={field.name === 'weight' ? 100 : undefined}
+      step={field.name === 'weight' ? 0.01 : undefined}
     />
   );
 }

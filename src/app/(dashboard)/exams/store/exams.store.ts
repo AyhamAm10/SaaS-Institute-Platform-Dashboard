@@ -63,11 +63,15 @@ export function createExamsStore(sectionId?: number): ExamsStore {
         form: {
           ...s.form,
           [key]: value,
+          ...(key === 'examTypeId' && value !== s.form.examTypeId && {
+            weight: String(s.examTypeOptions.find(t => t.value === value)?.weight ?? 1),
+            legacyWeight: undefined,
+          }),
           // Changing the section resets the subject (plan subjects differ)
           ...(key === 'sectionId' && { subjectId: null }),
         },
         // "" clears the error (undefined keeps the previous one in AppInput)
-        formErrors: { ...s.formErrors, [key]: '' },
+        formErrors: { ...s.formErrors, [key]: '', ...(key === 'examTypeId' && { weight: '' }) },
       })),
     setFormErrors: (formErrors) => set({ formErrors }),
     setGeneralError: (generalError) => set({ generalError }),

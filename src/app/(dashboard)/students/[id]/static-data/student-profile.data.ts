@@ -57,8 +57,8 @@ export const profileLabels = {
   // Results tab
   subjectAverages: 'معدل كل مادة',
   noResults: 'لا توجد علامات بعد',
-  exam: 'المذاكرة',
+  exam: 'الاختبار',
   subject: 'المادة',
   mark: 'العلامة',
-  averageOf: (n: number) => `${n} مذاكرات`,
+  averageOf: (n: number) => `${n} اختبارات`,
 } as const;

@@ -1,11 +1,10 @@
 'use client';
 
 import { Center, Group, Loader, Stack, Text } from '@mantine/core';
-import { IconBook, IconTrash, IconUser } from '@tabler/icons-react';
+import { IconBook, IconUser } from '@tabler/icons-react';
 import {
   AppDrawer,
   AppEmptyState,
-  AppIconButton,
   AppSurface,
   IconTile,
   StatusBadge,
@@ -14,9 +13,6 @@ import { useSectionsMirror } from '../store/useSectionsMirror';
 import { sectionDetailsLabels as labels } from '../static-data/sections.data';
 import { formatWeeklyPeriods } from '../utils/section-subjects.utils';
 
-export interface SectionSubjectsPlanListProps {
-  onRemove?: (subjectId: number) => Promise<void>;
-}
 
 /**
  * SectionSubjectsPlanList
@@ -24,10 +20,9 @@ export interface SectionSubjectsPlanListProps {
  * The section's curriculum: one row per subject with its teacher and weekly
  * periods. ZERO useState — reads useSectionsMirror.
  */
-export function SectionSubjectsPlanList({ onRemove }: SectionSubjectsPlanListProps) {
+export function SectionSubjectsPlanList() {
   const sectionSubjects = useSectionsMirror('sectionSubjectsData') ?? [];
   const isLoading = useSectionsMirror('isLoadingSectionSubjects');
-  const isRemovingSubjectId = useSectionsMirror('isRemovingSubjectId');
 
   return (
     <AppDrawer.Section
@@ -78,17 +73,7 @@ export function SectionSubjectsPlanList({ onRemove }: SectionSubjectsPlanListPro
                   <StatusBadge tone="ink" size="sm">
                     {formatWeeklyPeriods(item.weeklyPeriods || 1)}
                   </StatusBadge>
-                  {onRemove && (
-                    <AppIconButton
-                      variant="danger"
-                      size="sm"
-                      label={labels.removeSubject}
-                      onClick={() => onRemove(item.subjectId)}
-                      loading={isRemovingSubjectId === item.subjectId}
-                    >
-                      <IconTrash size={15} />
-                    </AppIconButton>
-                  )}
+
                 </Group>
               </Group>
             </AppSurface>

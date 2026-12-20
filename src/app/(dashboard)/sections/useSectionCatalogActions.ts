@@ -3,19 +3,15 @@
 import { useCallback } from 'react';
 import {
   getApiErrorMessage as getErrorMessage,
-  useAssignSubjectToSectionMutation,
   useCreateAcademicBranchMutation,
   useDeleteAcademicBranchMutation,
-  useRemoveSubjectFromSectionMutation,
 } from '@/src/core/api';
 import { SectionsStore } from './store/sections.store';
 
-/** Academic-branch and section-subject mutations. Controller-level hook (role.md §3). */
+/** Academic-branch mutations. Controller-level hook (role.md §3). */
 export function useSectionCatalogActions(store: SectionsStore) {
   const createBranchMutation = useCreateAcademicBranchMutation();
   const deleteBranchMutation = useDeleteAcademicBranchMutation();
-  const assignSubjectMutation = useAssignSubjectToSectionMutation();
-  const removeSubjectMutation = useRemoveSubjectFromSectionMutation();
 
   // ── Branch Create Handler ──
   const handleBranchCreate = useCallback(async () => {
@@ -61,50 +57,5 @@ export function useSectionCatalogActions(store: SectionsStore) {
     [store, deleteBranchMutation],
   );
 
-  // ── Subject Assignment Handlers ──
-  const handleAssignSubject = useCallback(
-    async (sectionId: number, subjectId: number, weeklyPeriods?: number, teacherId?: number | null) => {
-      store.getState().setAssignSubjectError(null);
-      store.getState().setIsAssigningSubject(true);
-      try {
-        await assignSubjectMutation.mutateAsync({
-          sectionId,
-          payload: {
-            subjectId,
-            weeklyPeriods: weeklyPeriods ?? 2,
-            teacherId: teacherId ?? undefined,
-          },
-        });
-        // Reset the whole assign form for the next subject
-        store.getState().setAssignSubjectId(null);
-        store.getState().setAssignTeacherId(null);
-        store.getState().setAssignWeeklyPeriods(2);
-      } catch (err: unknown) {
-        store.getState().setAssignSubjectError(getErrorMessage(err, 'حدث خطأ أثناء إسناد المادة للشعبة'));
-      } finally {
-        store.getState().setIsAssigningSubject(false);
-      }
-    },
-    [store, assignSubjectMutation],
-  );
-
-  const handleRemoveSubject = useCallback(
-    async (sectionId: number, subjectId: number) => {
-      store.getState().setAssignSubjectError(null);
-      store.getState().setIsRemovingSubjectId(subjectId);
-      try {
-        await removeSubjectMutation.mutateAsync({
-          sectionId,
-          subjectId,
-        });
-      } catch (err: unknown) {
-        store.getState().setAssignSubjectError(getErrorMessage(err, 'حدث خطأ أثناء إزالة المادة من الشعبة'));
-      } finally {
-        store.getState().setIsRemovingSubjectId(null);
-      }
-    },
-    [store, removeSubjectMutation],
-  );
-
-  return { handleBranchCreate, handleBranchDelete, handleAssignSubject, handleRemoveSubject };
+  return { handleBranchCreate, handleBranchDelete };
 }

@@ -72,6 +72,9 @@ export interface StudentsState {
   studentToDelete: Student | null;
 
   /** Student whose finance drawer is open (E10). */
+  enrollmentStudent: Student | null;
+  openEnrollment: (student: Student) => void;
+  closeEnrollment: () => void;
   financeStudent: FinanceStudent | null;
 
   /** Real KPIs above the table (GET /dashboard/overview). */

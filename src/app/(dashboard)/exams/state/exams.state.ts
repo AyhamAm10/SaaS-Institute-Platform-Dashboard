@@ -3,6 +3,7 @@ import type { Exam } from '@/src/core/api';
 import type { ExamForm } from '../utils/exams.utils';
 
 export interface Option {
+  weight?: number;
   value: string;
   label: string;
 }

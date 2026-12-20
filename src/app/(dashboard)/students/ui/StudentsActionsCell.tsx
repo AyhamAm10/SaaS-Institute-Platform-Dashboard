@@ -1,7 +1,8 @@
 'use client';
 
-import { Group } from '@mantine/core';
-import { IconCash, IconEdit, IconTrash } from '@tabler/icons-react';
+import { useStudentsMirror } from '../store/useStudentsMirror';
+import { Group, Menu } from '@mantine/core';
+import { IconCash, IconDotsVertical, IconEdit, IconSchool, IconTrash } from '@tabler/icons-react';
 import { Student } from '@/src/core/api';
 import { AppIconButton } from '@/src/components/controllers/button';
 import { studentsLabels } from '../static-data/students.data';
@@ -22,41 +23,42 @@ export function StudentsActionsCell({
   onDelete,
   onFinance,
 }: StudentsActionsCellProps) {
+  const openEnrollment = useStudentsMirror('openEnrollment');
+  if (!access.canManage && !access.canSeeFees) return null;
   return (
-    <Group gap="xs" justify="center" wrap="nowrap">
-      {access.canSeeFees && (
-        <AppIconButton
-          variant="brand"
-          size="sm"
-          label={studentsLabels.financeButton}
-          onClick={() => onFinance(student)}
-        >
-          <IconCash size={15} />
-        </AppIconButton>
-      )}
-      {access.canManage && (
-        <>
-          <AppIconButton
-            variant="ghost"
-            size="sm"
-            label={studentsLabels.editButton}
-            onClick={() => onEdit(student)}
-          >
-            <IconEdit size={15} />
+    <Group justify="center" onClick={event => event.stopPropagation()}>
+      <Menu shadow="md" width={190} position="bottom-end" radius="md">
+        <Menu.Target>
+          <AppIconButton variant="ghost" size="sm" label={studentsLabels.tableActions} withTooltip={false}>
+            <IconDotsVertical size={16} />
           </AppIconButton>
-          {access.canDelete && (
-            <AppIconButton
-              variant="danger"
-              size="sm"
-              label={studentsLabels.deleteButton}
-              onClick={() => onDelete(student)}
-            >
-              <IconTrash size={15} />
-            </AppIconButton>
+        </Menu.Target>
+        <Menu.Dropdown>
+          {access.canManage && (
+            <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => openEnrollment(student)}>
+              {studentsLabels.assignSection}
+            </Menu.Item>
           )}
-        </>
-      )}
+          {access.canSeeFees && (
+            <Menu.Item leftSection={<IconCash size={16} />} onClick={() => onFinance(student)}>
+              {studentsLabels.financeButton}
+            </Menu.Item>
+          )}
+          {access.canManage && (
+            <Menu.Item leftSection={<IconEdit size={16} />} onClick={() => onEdit(student)}>
+              {studentsLabels.editButton}
+            </Menu.Item>
+          )}
+          {access.canManage && access.canDelete && (
+            <>
+              <Menu.Divider />
+              <Menu.Item color="red" leftSection={<IconTrash size={16} />} onClick={() => onDelete(student)}>
+                {studentsLabels.deleteButton}
+              </Menu.Item>
+            </>
+          )}
+        </Menu.Dropdown>
+      </Menu>
     </Group>
   );
 }
-

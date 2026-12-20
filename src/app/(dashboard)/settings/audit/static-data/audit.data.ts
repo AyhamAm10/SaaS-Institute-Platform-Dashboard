@@ -46,7 +46,7 @@ export const AUDIT_ENTITY_LABELS: Record<string, string> = {
   installment: 'قسط',
   payment: 'دفعة',
   dailyAttendance: 'حضور',
-  exam: 'مذاكرة',
+  exam: 'اختبار',
   examResult: 'علامة',
   studentNote: 'ملاحظة أهل',
 };

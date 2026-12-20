@@ -9,8 +9,6 @@ import {
   useSectionDetailsQuery,
   useSectionSubjectsQuery,
   useSectionsQuery,
-  useSubjectsQuery,
-  useTeachersQuery,
 } from '@/src/core/api';
 import { SectionsStore } from './store/sections.store';
 
@@ -53,8 +51,6 @@ export function QuerySync({ store }: { store: SectionsStore }) {
   const syncAcademicBranches = useStore(store, (s) => s.syncAcademicBranches);
   const syncSectionDetails = useStore(store, (s) => s.syncSectionDetails);
   const syncSectionSubjects = useStore(store, (s) => s.syncSectionSubjects);
-  const syncInstituteSubjects = useStore(store, (s) => s.syncInstituteSubjects);
-  const syncTeachers = useStore(store, (s) => s.syncTeachers);
 
   // 1. Sections query (Main table list — always enabled)
   const {
@@ -121,24 +117,6 @@ export function QuerySync({ store }: { store: SectionsStore }) {
       syncSectionSubjects(sectionSubjectsData ?? [], loadingSectionSubjects);
     }
   }, [sectionSubjectsData, loadingSectionSubjects, drawerOpened, detailSectionId, syncSectionSubjects]);
-
-  // 6. Institute Subjects query (Lazy: only when details drawer is open)
-  const { data: instituteSubjectsData } = useSubjectsQuery({ limit: 100, academicBranchId: detailsData?.academicBranchId }, { enabled: drawerOpened && !!detailsData?.academicBranchId });
-
-  useEffect(() => {
-    if (drawerOpened && instituteSubjectsData?.data) {
-      syncInstituteSubjects(instituteSubjectsData.data);
-    }
-  }, [instituteSubjectsData, drawerOpened, syncInstituteSubjects]);
-
-  // 7. Teachers query (Lazy: only when details drawer is open)
-  const { data: teachersData } = useTeachersQuery({ limit: 100 }, { enabled: drawerOpened });
-
-  useEffect(() => {
-    if (drawerOpened && teachersData?.data) {
-      syncTeachers(teachersData.data);
-    }
-  }, [teachersData, drawerOpened, syncTeachers]);
 
   return null;
 }

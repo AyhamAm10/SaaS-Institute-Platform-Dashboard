@@ -88,6 +88,22 @@ export const subjectsKeys = {
   detail: (id: number) => [...subjectsKeys.details(), id] as const,
 };
 
+export function useBranchSubjectsQuery(academicBranchId: number) {
+  return useQuery({
+    queryKey: [...subjectsKeys.lists(), 'branch', academicBranchId],
+    enabled: academicBranchId > 0,
+    queryFn: async () => {
+      const first = await getSubjects({ academicBranchId, limit: 100, page: 1 });
+      const rows = [...first.data];
+      for (let page = 2; page <= first.totalPages; page++) {
+        const next = await getSubjects({ academicBranchId, limit: 100, page });
+        rows.push(...next.data);
+      }
+      return rows;
+    },
+  });
+}
+
 export function useSubjectsQuery(
   params?: SubjectsQueryParams,
   options?: { enabled?: boolean },

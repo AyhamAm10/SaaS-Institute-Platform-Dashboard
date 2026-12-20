@@ -25,7 +25,7 @@ export function ExamsOverview() {
           <StatCard.Icon tone="brand">
             <IconCalendarEvent size={21} stroke={1.7} />
           </StatCard.Icon>
-          <StatCard.Title>المذاكرات القادمة (14 يوماً)</StatCard.Title>
+          <StatCard.Title>الاختبارات القادمة (14 يوماً)</StatCard.Title>
           <StatCard.Content>{formatNumber(exams.upcoming.length)}</StatCard.Content>
         </StatCard>
 

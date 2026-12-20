@@ -16,6 +16,7 @@ export interface ExamForm {
   title: string;
   examDate: string;
   weight?: string;
+  legacyWeight?: string;
   maxMark: string;
   passMark: string;
   needsSupervision: boolean;
@@ -43,6 +44,7 @@ export function examFormFrom(exam: Exam): ExamForm {
     title: exam.title,
     examDate: exam.examDate.slice(0, 10),
     weight: String(Number(exam.weight ?? 1)),
+    ...(Number(exam.weight) > 100 && { legacyWeight: String(Number(exam.weight)) }),
     maxMark: String(Number(exam.maxMark)),
     passMark: String(Number(exam.passMark)),
     needsSupervision: exam.needsSupervision,
@@ -57,7 +59,9 @@ export function validateExamForm(form: ExamForm, isCreate: boolean): Partial<Rec
   if (isCreate && !form.subjectId) errors.subjectId = 'المادة مطلوبة';
   if (!form.title.trim()) errors.title = 'العنوان مطلوب';
   if (!form.examDate) errors.examDate = 'التاريخ مطلوب';
-  if (!/^\d+(?:\.\d{1,2})?$/.test(form.weight ?? '1') || Number(form.weight ?? 1) <= 0) errors.weight = 'أدخل وزناً موجباً بمنزلتين عشريتين كحد أقصى';
+  const weight = form.weight ?? '1';
+  if (weight !== form.legacyWeight && (!/^\d+(?:\.\d{1,2})?$/.test(weight) || Number(weight) <= 0 || Number(weight) > 100))
+    errors.weight = 'أدخل نسبة من 0.01 إلى 100';
   const max = Number(form.maxMark);
   const pass = Number(form.passMark);
   if (!(max > 0)) errors.maxMark = 'العلامة العظمى يجب أن تكون أكبر من صفر';
@@ -87,7 +91,7 @@ export function toUpdateExamPayload(form: ExamForm, canSupervise = false): Updat
     examTypeId: payload.examTypeId,
     title: payload.title,
     examDate: payload.examDate,
-    weight: payload.weight,
+    ...(form.legacyWeight && form.weight === form.legacyWeight ? {} : { weight: payload.weight }),
     maxMark: payload.maxMark,
     passMark: payload.passMark,
   };

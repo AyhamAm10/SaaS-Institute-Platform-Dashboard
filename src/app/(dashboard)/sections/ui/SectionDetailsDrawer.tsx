@@ -7,7 +7,7 @@ import { AppTabs } from '@/src/components/controllers/tabs';
 import { sectionDetailsLabels as labels, sectionFormLabels } from '../static-data/sections.data';
 import { useSectionsMirror } from '../store/useSectionsMirror';
 import { SectionSubjectsSummary } from './SectionSubjectsSummary';
-import { SectionSubjectAssignForm } from './SectionSubjectAssignForm';
+import { SectionSubjectSelectionController } from '../SectionSubjectSelectionController';
 import { SectionSubjectsPlanList } from './SectionSubjectsPlanList';
 import { SectionInfoTab } from './SectionInfoTab';
 import { SectionStudentsController } from '../enrollments';
@@ -22,13 +22,6 @@ export interface SectionDetailsDrawerProps {
   opened: boolean;
   onClose: () => void;
   sectionId: number | null;
-  onAssignSubject?: (
-    sectionId: number,
-    subjectId: number,
-    weeklyPeriods?: number,
-    teacherId?: number | null,
-  ) => Promise<void>;
-  onRemoveSubject?: (sectionId: number, subjectId: number) => Promise<void>;
   canManage?: boolean;
 }
 
@@ -42,38 +35,17 @@ export function SectionDetailsDrawer({
   opened,
   onClose,
   sectionId,
-  onAssignSubject,
-  onRemoveSubject,
   canManage = true,
 }: SectionDetailsDrawerProps) {
   const details = useSectionsMirror('detailsData');
   const isLoading = useSectionsMirror('isLoadingDetails');
   const sectionSubjects = useSectionsMirror('sectionSubjectsData');
-  const assignSubjectId = useSectionsMirror('assignSubjectId');
-  const assignWeeklyPeriods = useSectionsMirror('assignWeeklyPeriods');
-  const assignTeacherId = useSectionsMirror('assignTeacherId');
   const detailsActiveTab = useSectionsMirror('detailsActiveTab') || 'subjects';
   const setDetailsActiveTab = useSectionsMirror('setDetailsActiveTab');
 
   const isSubjectsTab = detailsActiveTab === 'subjects';
   const isStudentsTab = detailsActiveTab === 'students';
   const header = TAB_HEADERS[detailsActiveTab] ?? TAB_HEADERS.info;
-
-  const handleAssign = async () => {
-    if (!sectionId || !assignSubjectId || !onAssignSubject) return;
-    await onAssignSubject(
-      sectionId,
-      Number(assignSubjectId),
-      assignWeeklyPeriods || 2,
-      assignTeacherId ? Number(assignTeacherId) : null,
-    );
-  };
-
-  const handleRemove = onRemoveSubject
-    ? async (subjectId: number) => {
-        if (sectionId) await onRemoveSubject(sectionId, subjectId);
-      }
-    : undefined;
 
   return (
     <AppDrawer opened={opened} onClose={onClose} size="lg" loading={isLoading}>
@@ -118,8 +90,13 @@ export function SectionDetailsDrawer({
             {isSubjectsTab ? (
               <Stack gap="md">
                 <SectionSubjectsSummary />
-                {canManage && onAssignSubject && <SectionSubjectAssignForm onAssign={handleAssign} />}
-                <SectionSubjectsPlanList onRemove={canManage ? handleRemove : undefined} />
+                {canManage && details.id === sectionId ? (
+                  <SectionSubjectSelectionController
+                    key={details.id}
+                    sectionId={details.id}
+                    academicBranchId={details.academicBranchId}
+                  />
+                ) : <SectionSubjectsPlanList />}
               </Stack>
             ) : isStudentsTab ? (
               <SectionStudentsController

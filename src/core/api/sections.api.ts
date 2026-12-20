@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { subjectsKeys } from './subjects.api';
 import { apiClient } from './client';
 
 export interface SectionBranchSummary {
@@ -285,6 +286,24 @@ export function useUpdateSectionFeeMutation() {
       updateSectionFee(id, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: sectionsKeys.all });
+    },
+  });
+}
+
+export function useSetSectionSubjectsMutation() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ sectionId, subjectIds, periods }: {
+      sectionId: number;
+      subjectIds: number[];
+      periods: { subjectId: number; weeklyPeriods: number }[];
+    }) =>
+      (await apiClient.put<SectionSubjectItem[]>('/sections/' + sectionId + '/subjects', { subjectIds, periods })).data,
+    onSuccess: (plan, { sectionId }) => {
+      client.setQueryData(sectionsKeys.sectionSubjects(sectionId), plan);
+      void client.invalidateQueries({ queryKey: sectionsKeys.detail(sectionId), exact: true });
+      void client.invalidateQueries({ queryKey: sectionsKeys.lists() });
+      void client.invalidateQueries({ queryKey: subjectsKeys.all });
     },
   });
 }

@@ -10,6 +10,7 @@ import { getStudentsColumns, StudentsAccess } from './StudentsTable';
 import { StudentEditDrawer } from './StudentEditDrawer';
 import { StudentDeleteModal } from './StudentDeleteModal';
 import { StudentsFilters } from './StudentsFilters';
+import { StudentQuickActionsController } from '../[id]/StudentQuickActionsController';
 import { StudentFinanceSlot } from './StudentFinanceSlot';
 import { StudentsOverview } from './StudentsOverview';
 import { Student } from '@/src/core/api';
@@ -32,6 +33,8 @@ export function StudentsView({ access, onSubmitEdit, onConfirmDelete }: Students
   const setSearch = useStudentsMirror('setSearch');
   const openEditDrawer = useStudentsMirror('openEditDrawer');
   const openDeleteModal = useStudentsMirror('openDeleteModal');
+  const enrollmentStudent = useStudentsMirror('enrollmentStudent');
+  const closeEnrollment = useStudentsMirror('closeEnrollment');
   const openFinance = useStudentsMirror('openFinance');
 
   const columns = useMemo(
@@ -94,6 +97,14 @@ export function StudentsView({ access, onSubmitEdit, onConfirmDelete }: Students
 
       <StudentEditDrawer onSubmit={onSubmitEdit} />
       <StudentDeleteModal onConfirmDelete={onConfirmDelete} />
+      {access.canManage && enrollmentStudent && (
+        <StudentQuickActionsController
+          key={enrollmentStudent.id}
+          studentId={enrollmentStudent.id}
+          studentName={enrollmentStudent.fullName}
+          onEnrollmentClose={closeEnrollment}
+        />
+      )}
       <StudentFinanceSlot />
     </AppModule>
   );

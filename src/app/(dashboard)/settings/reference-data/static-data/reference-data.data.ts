@@ -21,7 +21,7 @@ import { OFFICIAL_LIST_CONFIGS } from './official-lists.data';
 
 export const referenceDataLabels = {
   title: 'الجداول المرجعية',
-  description: 'القوائم الأساسية التي تُستخدم في بيانات الطلاب والمذاكرات',
+  description: 'القوائم الأساسية التي تُستخدم في بيانات الطلاب والاختبارات',
 };
 
 /** Student status tones → StatusBadge tones, with Arabic labels. */
@@ -133,12 +133,16 @@ export const LOOKUP_CONFIGS: LookupConfig[] = [
   {
     key: 'exam-types',
     resource: examTypesResource,
-    title: 'أنواع المذاكرات',
-    singular: 'نوع مذاكرة',
-    description: 'تصنيف المذاكرات (أسبوعية، شهرية، نصفية...)',
+    title: 'أنواع الاختبارات',
+    singular: 'نوع اختبار',
+    description: 'تصنيف الاختبارات (أسبوعية، شهرية، نصفية...)',
     icon: IconClipboardText,
-    fields: [nameField('نوع المذاكرة', 'مثال: مذاكرة شهرية')],
-    columns: [],
+    fields: [
+      nameField('نوع الاختبار', 'مثال: اختبار شهري'),
+      { name: 'weight', label: 'الوزن الافتراضي (%)', type: 'number', required: true, defaultValue: 1,
+        description: 'يُعبّأ عند اختيار النوع ويمكن تغييره لكل اختبار.' },
+    ],
+    columns: [{ field: 'weight', title: 'الوزن الافتراضي (%)', render: 'text' }],
   },
   ...OFFICIAL_LIST_CONFIGS,
 ];

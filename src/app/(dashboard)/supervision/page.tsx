@@ -3,7 +3,7 @@ import { RenderUi } from './render-ui';
 
 export const metadata: Metadata = {
   title: 'مراقباتي | منصة إدارة المنظومة التعليمية',
-  description: 'المذاكرات التي كُلّفت بمراقبتها',
+  description: 'الاختبارات التي كُلّفت بمراقبتها',
 };
 
 /** SupervisionPage — Server Component entry point (role.md §9). */

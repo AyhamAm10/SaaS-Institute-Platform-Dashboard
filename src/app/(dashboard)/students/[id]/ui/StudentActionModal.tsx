@@ -13,6 +13,7 @@ export interface StudentActionValues {
 }
 
 interface Props {
+  studentName?: string;
   kind: StudentActionKind | null;
   values: StudentActionValues;
   sectionOptions: { value: string; label: string }[];
@@ -25,6 +26,7 @@ interface Props {
 
 /** Quick-action form of the student page: enroll in a section or excuse an absence. Props only. */
 export function StudentActionModal({
+  studentName,
   kind,
   values,
   sectionOptions,
@@ -40,7 +42,7 @@ export function StudentActionModal({
     <AppModal opened onClose={onClose} size="md">
       <AppModal.Header>
         <AppModal.Icon icon={enroll ? <IconSchool size={22} /> : <IconCalendarOff size={22} />} />
-        <AppModal.Title>{enroll ? labels.enrollTitle : labels.excuseTitle}</AppModal.Title>
+        <AppModal.Title>{enroll ? labels.enrollTitle : labels.excuseTitle}{studentName && ' · ' + studentName}</AppModal.Title>
         <AppModal.Close />
       </AppModal.Header>
       <AppModal.Content>

@@ -58,8 +58,6 @@ export function createSectionsStore(): SectionsStore {
     detailSectionId: null,
     detailsData: null,
     sectionSubjectsData: [],
-    instituteSubjectsData: [],
-    teachersData: [],
     isLoadingDetails: false,
     isLoadingSectionSubjects: false,
 
@@ -73,12 +71,10 @@ export function createSectionsStore(): SectionsStore {
     branchSuccess: null,
 
     // ── Section Subjects Assignment State ──
-    assignSubjectId: null,
-    assignWeeklyPeriods: 2,
-    assignTeacherId: null,
-    assignSubjectError: null,
-    isAssigningSubject: false,
-    isRemovingSubjectId: null,
+    subjectSelection: null,
+    periodDraft: {},
+    setPeriodDraft: (periodDraft) => set({ periodDraft }),
+    setSubjectSelection: (subjectSelection) => set({ subjectSelection }),
 
     // ── Mutation Loading ──
     formSubmitting: false,
@@ -86,12 +82,6 @@ export function createSectionsStore(): SectionsStore {
     branchSubmitting: false,
 
     // ── Actions: Section Subjects ──
-    setAssignSubjectId: (id) => set({ assignSubjectId: id, assignSubjectError: null }),
-    setAssignWeeklyPeriods: (periods) => set({ assignWeeklyPeriods: periods }),
-    setAssignTeacherId: (teacherId) => set({ assignTeacherId: teacherId }),
-    setAssignSubjectError: (error) => set({ assignSubjectError: error }),
-    setIsAssigningSubject: (submitting) => set({ isAssigningSubject: submitting }),
-    setIsRemovingSubjectId: (id) => set({ isRemovingSubjectId: id }),
 
     // ── Actions: Pagination & Filters ──
     setPage: (page: number) => set({ page }),
@@ -170,8 +160,8 @@ export function createSectionsStore(): SectionsStore {
         detailSectionId: section.id,
         drawerOpened: true,
         detailsActiveTab: tab,
-        assignSubjectId: null,
-        assignSubjectError: null,
+        subjectSelection: null,
+        periodDraft: {},
       }),
     setDetailsActiveTab: (tab) => set({ detailsActiveTab: tab }),
     closeDrawer: () =>
@@ -244,8 +234,6 @@ export function createSectionsStore(): SectionsStore {
       set({ detailsData: details, isLoadingDetails: isLoading }),
     syncSectionSubjects: (subjects, isLoading) =>
       set({ sectionSubjectsData: subjects, isLoadingSectionSubjects: isLoading }),
-    syncInstituteSubjects: (subjects) => set({ instituteSubjectsData: subjects }),
-    syncTeachers: (teachers) => set({ teachersData: teachers }),
 
     // ── Actions: Mutations ──
     setFormSubmitting: (submitting: boolean) => set({ formSubmitting: submitting }),

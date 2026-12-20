@@ -1,144 +1,94 @@
 'use client';
 
-import { useMemo } from 'react';
-import { Alert, Group, Stack } from '@mantine/core';
-import { IconAlertCircle, IconPlus } from '@tabler/icons-react';
-import { AppButton, AppDrawer, AppInput, AppSelect, StatusBadge } from '@/src/components/controllers';
-import { Teacher } from '@/src/core/api';
-import { useSectionsMirror } from '../store/useSectionsMirror';
+import { Alert, Checkbox, Group, Stack, Text } from '@mantine/core';
+import { IconCheck } from '@tabler/icons-react';
+import { AppButton, AppDrawer, AppInput } from '@/src/components/controllers';
 import { sectionDetailsLabels as labels } from '../static-data/sections.data';
+import { inputText } from '@/src/core/format';
 
 export interface SectionSubjectAssignFormProps {
-  onAssign: () => Promise<void>;
+  options: { id: number; name: string; teacher?: string; periods: string; legacy: boolean }[];
+  selected: number[];
+  saving: boolean;
+  disabled: boolean;
+  error: string | null;
+  saved: boolean;
+  onChange: (ids: number[]) => void;
+  onPeriods: (id: number, value: string) => void;
+  onSave: () => void;
 }
 
-/**
- * SectionSubjectAssignForm
- *
- * Assigns a subject (with optional teacher and weekly periods) to the section.
- * Fields are stacked full-width so labels and options are never truncated.
- * ZERO useState — form state lives in the Sections store (useSectionsMirror).
- */
-export function SectionSubjectAssignForm({ onAssign }: SectionSubjectAssignFormProps) {
-  const details = useSectionsMirror('detailsData');
-  const sectionSubjects = useSectionsMirror('sectionSubjectsData');
-  const instituteSubjects = useSectionsMirror('instituteSubjectsData');
-  const teachersData = useSectionsMirror('teachersData');
-  const assignSubjectId = useSectionsMirror('assignSubjectId');
-  const assignWeeklyPeriods = useSectionsMirror('assignWeeklyPeriods');
-  const assignTeacherId = useSectionsMirror('assignTeacherId');
-  const setAssignSubjectId = useSectionsMirror('setAssignSubjectId');
-  const setAssignWeeklyPeriods = useSectionsMirror('setAssignWeeklyPeriods');
-  const setAssignTeacherId = useSectionsMirror('setAssignTeacherId');
-  const assignSubjectError = useSectionsMirror('assignSubjectError');
-  const setAssignSubjectError = useSectionsMirror('setAssignSubjectError');
-  const isAssigningSubject = useSectionsMirror('isAssigningSubject');
-
-  // ── Subjects not yet in the section plan ──
-  const subjectOptions = useMemo(() => {
-    const assigned = new Set(sectionSubjects?.map((s) => s.subjectId) ?? []);
-    return (instituteSubjects ?? [])
-      .filter((s) => s.academicBranchId === details?.academicBranchId && !assigned.has(s.id))
-      .map((s) => ({ value: String(s.id), label: s.name }));
-  }, [sectionSubjects, instituteSubjects, details?.academicBranchId]);
-
-  // ── Teachers qualified for the selected subject in the section's academic branch.
-  // Mirrors the backend rule (teacher_assignments), so every option can be saved.
-  const teacherOptions = useMemo(() => {
-    if (!assignSubjectId || !details) return [];
-    const subId = Number(assignSubjectId);
-    const qualified = (teachersData ?? []).filter((t: Teacher) =>
-      t.assignments?.some((a) => a.subjectId === subId && a.academicBranchId === details.academicBranchId),
-    );
-    return qualified.map((t: Teacher) => ({
-      value: String(t.id),
-      label: `${t.user?.fullName}${t.specialization ? ` — ${t.specialization}` : ''}`,
-    }));
-  }, [assignSubjectId, details, teachersData]);
-
-  const noSubjectsLeft = subjectOptions.length === 0;
-  const teacherPlaceholder = !assignSubjectId
-    ? labels.teacherPlaceholderNoSubject
-    : teacherOptions.length === 0
-      ? labels.teacherPlaceholderNone
-      : labels.teacherPlaceholder;
-
+export function SectionSubjectAssignForm({
+  options, selected, saving, disabled, error, saved, onChange, onPeriods, onSave,
+}: SectionSubjectAssignFormProps) {
+  const ids = new Set(selected);
+  const all = options.every(row => ids.has(row.id));
   return (
-    <AppDrawer.Section
-      title={labels.assignTitle}
-      description={noSubjectsLeft ? labels.allAssigned : labels.assignDescription}
-      action={
-        !noSubjectsLeft && (
-          <StatusBadge tone="brand" size="xs">
-            {subjectOptions.length} {labels.availableCount}
-          </StatusBadge>
-        )
-      }
-    >
+    <AppDrawer.Section title={labels.assignTitle} description={labels.selectionHint}>
       <Stack gap="md">
-        {assignSubjectError && (
-          <Alert
-            icon={<IconAlertCircle size={16} />}
-            color="red"
-            variant="light"
-            radius="md"
-            withCloseButton
-            onClose={() => setAssignSubjectError(null)}
-          >
-            {assignSubjectError}
-          </Alert>
+        {options.length === 0 ? <Text c="dimmed">{labels.noBranchSubjects}</Text> : (
+          <>
+            <Group justify="space-between">
+              <Checkbox
+                label={all ? labels.clearAll : labels.chooseAll}
+                checked={all}
+                indeterminate={!all && ids.size > 0}
+                disabled={saving}
+                onChange={() => onChange(all ? [] : options.map(row => row.id))}
+              />
+              <Text size="sm" c="dimmed">{labels.chosen} · {ids.size} / {options.length}</Text>
+            </Group>
+            <Stack gap="xs" mah="43vh" style={{ overflowY: 'auto' }}>
+              {options.map(row => (
+                <Group key={row.id} wrap="nowrap" gap="xs" align="center">
+                <Checkbox.Card
+                  style={{ flex: 1, minWidth: 0 }}
+                  checked={ids.has(row.id)}
+                  disabled={saving}
+                  radius="lg"
+                  p="sm"
+                  type="button"
+                  onClick={() => {
+                    if (saving) return;
+                    onChange(ids.has(row.id) ? selected.filter(id => id !== row.id) : [...selected, row.id]);
+                  }}
+                >
+                  <Group wrap="nowrap">
+                    <Checkbox.Indicator />
+                    <Stack gap={2}>
+                      <Text fw={500} size="sm">{row.name}</Text>
+                      {(row.teacher || row.legacy) && (
+                        <Text size="xs" c="dimmed">
+                          {[row.teacher, row.legacy && labels.legacyLink].filter(Boolean).join(' · ')}
+                        </Text>
+                      )}
+                    </Stack>
+                  </Group>
+                </Checkbox.Card>
+                {ids.has(row.id) && (
+                  <AppInput
+                    type="number"
+                    w={116}
+                    label={labels.summaryPeriods}
+                    value={row.periods}
+                    min={1}
+                    step={1}
+                    disabled={saving}
+                    error={Number.isInteger(Number(row.periods)) && Number(row.periods) > 0 && Number(row.periods) <= 2147483647
+                      ? '' : labels.invalidPeriods}
+                    onChange={(value: unknown) => onPeriods(row.id, inputText(value))}
+                  />
+                )}
+                </Group>
+              ))}
+            </Stack>
+            {error && <Alert color="red">{error}</Alert>}
+            {saved && <Alert color="green">{labels.selectionSaved}</Alert>}
+            <AppButton loading={saving} disabled={disabled} onClick={onSave} leftSection={<IconCheck size={16} />}>
+              {labels.saveSelection}
+            </AppButton>
+          </>
         )}
-
-        <AppSelect
-          label={labels.subjectLabel}
-          placeholder={labels.subjectPlaceholder}
-          data={subjectOptions}
-          value={assignSubjectId}
-          onChange={(val: string | null) => {
-            setAssignSubjectId(val);
-            setAssignTeacherId(null);
-          }}
-          disabled={noSubjectsLeft}
-          searchable
-          clearable
-        />
-
-        <AppSelect
-          label={labels.teacherLabel}
-          description={labels.teacherDescription}
-          placeholder={teacherPlaceholder}
-          data={teacherOptions}
-          value={assignTeacherId}
-          onChange={(val: string | null) => setAssignTeacherId(val)}
-          disabled={!assignSubjectId || teacherOptions.length === 0}
-          searchable
-          clearable
-        />
-
-        <Group align="flex-end" gap="sm" wrap="nowrap">
-          <AppInput
-            type="number"
-            label={labels.periodsLabel}
-            min={1}
-            max={20}
-            value={assignWeeklyPeriods || 2}
-            onChange={(val) => {
-              const parsed = Number(val);
-              setAssignWeeklyPeriods(Number.isNaN(parsed) || parsed < 1 ? 1 : parsed);
-            }}
-            disabled={noSubjectsLeft}
-            style={{ flex: 1 }}
-          />
-          <AppButton
-            leftSection={<IconPlus size={16} />}
-            onClick={onAssign}
-            loading={isAssigningSubject}
-            disabled={!assignSubjectId}
-            style={{ flex: 1 }}
-          >
-            {labels.assignButton}
-          </AppButton>
-        </Group>
       </Stack>
     </AppDrawer.Section>
   );

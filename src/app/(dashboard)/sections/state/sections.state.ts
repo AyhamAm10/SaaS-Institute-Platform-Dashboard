@@ -5,8 +5,6 @@ import {
   Section,
   SectionDetails,
   SectionSubjectItem,
-  Subject,
-  Teacher,
 } from '@/src/core/api';
 
 /**
@@ -62,8 +60,6 @@ export interface SectionsState {
   detailSectionId: number | null;
   detailsData: SectionDetails | null;
   sectionSubjectsData: SectionSubjectItem[];
-  instituteSubjectsData: Subject[];
-  teachersData: Teacher[];
   isLoadingDetails: boolean;
   isLoadingSectionSubjects: boolean;
 
@@ -77,12 +73,10 @@ export interface SectionsState {
   branchSuccess: string | null;
 
   // ── Section Subjects Assignment State ──
-  assignSubjectId: string | null;
-  assignWeeklyPeriods: number;
-  assignTeacherId: string | null;
-  assignSubjectError: string | null;
-  isAssigningSubject: boolean;
-  isRemovingSubjectId: number | null;
+  subjectSelection: number[] | null;
+  periodDraft: Record<number, string>;
+  setPeriodDraft: (values: Record<number, string>) => void;
+  setSubjectSelection: (ids: number[] | null) => void;
 
   // ── Mutation Loading ──
   formSubmitting: boolean;
@@ -90,12 +84,6 @@ export interface SectionsState {
   branchSubmitting: boolean;
 
   // ── Actions: Section Subjects ──
-  setAssignSubjectId: (id: string | null) => void;
-  setAssignWeeklyPeriods: (periods: number) => void;
-  setAssignTeacherId: (teacherId: string | null) => void;
-  setAssignSubjectError: (error: string | null) => void;
-  setIsAssigningSubject: (submitting: boolean) => void;
-  setIsRemovingSubjectId: (id: number | null) => void;
 
   // ── Actions: Pagination & Filters ──
   setPage: (page: number) => void;
@@ -146,8 +134,6 @@ export interface SectionsState {
   syncAcademicBranches: (branches: AcademicBranch[]) => void;
   syncSectionDetails: (details: SectionDetails | null, isLoading: boolean) => void;
   syncSectionSubjects: (subjects: SectionSubjectItem[], isLoading: boolean) => void;
-  syncInstituteSubjects: (subjects: Subject[]) => void;
-  syncTeachers: (teachers: Teacher[]) => void;
 
   // ── Actions: Mutations (orchestrated externally) ──
   setFormSubmitting: (submitting: boolean) => void;

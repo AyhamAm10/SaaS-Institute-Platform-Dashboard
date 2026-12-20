@@ -93,7 +93,7 @@ export const defaultNavigationConfig: NavItem[] = [
   },
   {
     key: 'exams',
-    label: 'المذاكرات والعلامات',
+    label: 'الاختبارات والعلامات',
     icon: IconClipboardList,
     href: '/exams',
     permission: PERMISSIONS.examsView,

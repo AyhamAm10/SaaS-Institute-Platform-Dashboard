@@ -39,7 +39,7 @@ export const todayLabels = {
   nextDue: 'القسط القادم',
   noDue: 'لا أقساط مستحقة',
   latestMarks: 'آخر العلامات',
-  upcomingExams: 'مذاكرات قادمة',
+  upcomingExams: 'اختبارات قادمة',
   none: '—',
 } as const;
 
@@ -62,13 +62,13 @@ export const attendanceLabels = {
 export const resultsLabels = {
   overall: 'المعدل العام',
   colSubject: 'المادة',
-  colExam: 'المذاكرة',
+  colExam: 'الاختبار',
   colDate: 'التاريخ',
   colMark: 'العلامة',
   colPercent: 'النسبة',
   colStatus: 'الحالة',
   empty: 'لا علامات بعد',
-  upcoming: 'مذاكرات قادمة',
+  upcoming: 'اختبارات قادمة',
   pending: 'بانتظار العلامة',
 } as const;
 

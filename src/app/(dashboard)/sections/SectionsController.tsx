@@ -20,7 +20,7 @@ export function SectionsController() {
   const { can } = useAuth();
   const canManage = can(PERMISSIONS.academicManage);
   const { handleFormSubmit, handleFeeSubmit } = useSectionFormActions(store);
-  const { handleBranchCreate, handleBranchDelete, handleAssignSubject, handleRemoveSubject } =
+  const { handleBranchCreate, handleBranchDelete } =
     useSectionCatalogActions(store);
 
   return (
@@ -32,8 +32,6 @@ export function SectionsController() {
         onFeeSubmit={handleFeeSubmit}
         onBranchCreate={handleBranchCreate}
         onBranchDelete={handleBranchDelete}
-        onAssignSubject={handleAssignSubject}
-        onRemoveSubject={handleRemoveSubject}
         canManage={canManage}
       />
     </SectionsContext.Provider>

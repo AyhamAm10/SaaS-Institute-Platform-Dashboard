@@ -70,6 +70,7 @@ export function OptionsSync({ store }: SyncProps) {
     syncOptions(
       'examTypeOptions',
       (types.data?.data ?? []).map((t) => ({
+        weight: Number(t.weight ?? 1),
         value: String(t.id),
         label: t.name,
       })),

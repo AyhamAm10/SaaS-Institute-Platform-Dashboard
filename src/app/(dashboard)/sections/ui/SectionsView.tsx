@@ -15,13 +15,6 @@ interface SectionsViewProps {
   onFeeSubmit: () => Promise<void>;
   onBranchCreate: () => Promise<void>;
   onBranchDelete: (id: number, name: string) => Promise<void>;
-  onAssignSubject: (
-    sectionId: number,
-    subjectId: number,
-    weeklyPeriods?: number,
-    teacherId?: number | null,
-  ) => Promise<void>;
-  onRemoveSubject: (sectionId: number, subjectId: number) => Promise<void>;
   canManage?: boolean;
 }
 
@@ -30,8 +23,6 @@ export function SectionsView({
   onFeeSubmit,
   onBranchCreate,
   onBranchDelete,
-  onAssignSubject,
-  onRemoveSubject,
   canManage = true,
 }: SectionsViewProps) {
   const data = useSectionsMirror('data');
@@ -117,8 +108,6 @@ export function SectionsView({
         drawerOpened={drawerOpened}
         closeDrawer={closeDrawer}
         detailSectionId={detailSectionId}
-        onAssignSubject={onAssignSubject}
-        onRemoveSubject={onRemoveSubject}
         branchesModalOpened={branchesModalOpened}
         closeBranchesModal={closeBranchesModal}
         academicBranches={academicBranches}

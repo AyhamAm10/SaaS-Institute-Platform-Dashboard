@@ -17,13 +17,6 @@ interface SectionsDrawersProps {
   drawerOpened: boolean;
   closeDrawer: () => void;
   detailSectionId: number | null;
-  onAssignSubject: (
-    sectionId: number,
-    subjectId: number,
-    weeklyPeriods?: number,
-    teacherId?: number | null,
-  ) => Promise<void>;
-  onRemoveSubject: (sectionId: number, subjectId: number) => Promise<void>;
   branchesModalOpened: boolean;
   closeBranchesModal: () => void;
   academicBranches: AcademicBranch[];
@@ -42,8 +35,6 @@ export function SectionsDrawers({
   drawerOpened,
   closeDrawer,
   detailSectionId,
-  onAssignSubject,
-  onRemoveSubject,
   branchesModalOpened,
   closeBranchesModal,
   academicBranches,
@@ -72,8 +63,6 @@ export function SectionsDrawers({
         opened={drawerOpened}
         onClose={closeDrawer}
         sectionId={detailSectionId}
-        onAssignSubject={canManage ? onAssignSubject : undefined}
-        onRemoveSubject={canManage ? onRemoveSubject : undefined}
         canManage={canManage}
       />
 
