@@ -58,10 +58,9 @@ export function ContractFormModal({ onPreview, onSubmit }: ContractFormModalProp
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
             {!isEdit && (
               <>
-                <AppInput type="number" label={labels.grossAmount} description={labels.grossAmountHint} value={form.grossAmount} onChange={text('grossAmount')} />
+                <AppInput type="number" label={labels.grossAmount} value={form.grossAmount} onChange={text('grossAmount')} />
                 <AppSelect
                   label={labels.currency}
-                  description={labels.currencyHint}
                   data={CURRENCY_OPTIONS}
                   value={form.currency}
                   onChange={(v: string | null) => setField('currency', v as Currency | null)}

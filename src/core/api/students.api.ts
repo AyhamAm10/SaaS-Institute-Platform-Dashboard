@@ -43,6 +43,8 @@ export interface StudentEnrollmentItem {
   academicYearId: number;
   status: string;
   section?: {
+    feeAmount?: number | string;
+    feeCurrency?: 'SYP' | 'USD';
     id: number;
     name: string;
     grade?: string | null;

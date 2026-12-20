@@ -31,6 +31,8 @@ export function financeStudentFrom(student: Student): FinanceStudent {
     fullName: student.fullName,
     enrollments: (student.studentEnrollments ?? []).map((e) => ({
       id: e.id,
+      feeAmount: e.section?.feeAmount,
+      feeCurrency: e.section?.feeCurrency,
       sectionName: e.section?.name ?? '—',
       yearName: e.academicYear?.name ?? '—',
       status: e.status,

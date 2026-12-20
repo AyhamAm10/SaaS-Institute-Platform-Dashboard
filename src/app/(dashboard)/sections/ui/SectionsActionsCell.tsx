@@ -8,6 +8,7 @@ import { AppIconButton } from '@/src/components/controllers/button';
 
 const SECTION_REPORTS = [
   'section-roster',
+  'section-student-info',
   'attendance-sheet',
   'section-attendance',
   'section-results',

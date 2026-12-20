@@ -121,7 +121,7 @@ export function SectionDetailController({ sectionId }: { sectionId: number }) {
       actions={
         <>
           <ReportMenu
-            keys={['section-roster', 'section-attendance', 'section-results', 'section-finance']}
+            keys={['section-roster', 'section-student-info', 'section-attendance', 'section-results', 'section-finance']}
             params={{ sectionId: section.id }}
           />
           {can(PERMISSIONS.attendanceManage) && (

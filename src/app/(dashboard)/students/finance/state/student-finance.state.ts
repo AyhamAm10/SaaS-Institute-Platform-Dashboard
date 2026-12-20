@@ -11,6 +11,8 @@ import type {
 export interface FinanceEnrollment {
   id: number;
   sectionName: string;
+  feeAmount?: number | string;
+  feeCurrency?: Currency;
   yearName: string;
   status: string;
 }

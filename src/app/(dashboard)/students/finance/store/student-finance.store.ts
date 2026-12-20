@@ -33,8 +33,19 @@ export function createStudentFinanceStore(student: FinanceStudent, canManage = t
     contractForm: EMPTY_CONTRACT_FORM,
     paymentForm: { amount: '', currency: 'SYP', exchangeRate: '', paymentMethod: 'CASH', note: '' },
 
-    openContractForm: (enrollmentId) =>
-      set({ ...reset, modal: 'contract', enrollmentId, contractForm: EMPTY_CONTRACT_FORM }),
+    openContractForm: (enrollmentId) => {
+      const enrollment = student.enrollments.find(row => row.id === enrollmentId);
+      set({
+        ...reset,
+        modal: 'contract',
+        enrollmentId,
+        contractForm: {
+          ...EMPTY_CONTRACT_FORM,
+          grossAmount: String(enrollment?.feeAmount ?? ''),
+          currency: enrollment?.feeCurrency ?? null,
+        },
+      });
+    },
     openEditContract: (contract) =>
       set({ ...reset, modal: 'editContract', contract, contractForm: editFormFrom(contract) }),
     openPayment: (contract) =>
