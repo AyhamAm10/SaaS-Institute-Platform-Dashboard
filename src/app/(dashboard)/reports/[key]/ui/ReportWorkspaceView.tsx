@@ -6,6 +6,7 @@ import { AppButton, AppEmptyState, AppPageHeader, AppSurface } from '@/src/compo
 import { useWorkspaceMirror } from '../store/report-workspace.store';
 import { CATEGORY_META, reportsLabels as labels } from '../../static-data/reports.data';
 import { ReportParamField } from './ReportParamField';
+import { isStudentDocument } from '../../../documents/documents.data';
 import { ReportPreview } from './ReportPreview';
 
 interface ReportWorkspaceViewProps {
@@ -22,9 +23,10 @@ export function ReportWorkspaceView({ onPrint, onExcel }: ReportWorkspaceViewPro
   const isExporting = useWorkspaceMirror('isExporting');
   const exportError = useWorkspaceMirror('exportError');
   const submit = useWorkspaceMirror('submit');
+  const documentMode = isStudentDocument(useWorkspaceMirror('reportKey'));
   const back = (
-    <AppButton variant="outline" href="/reports" leftSection={<IconArrowRight size={16} />}>
-      {labels.back}
+    <AppButton variant="outline" href={documentMode ? '/documents' : '/reports'} leftSection={<IconArrowRight size={16} />}>
+      {documentMode ? 'العودة إلى الوثائق' : labels.back}
     </AppButton>
   );
 
@@ -69,7 +71,7 @@ export function ReportWorkspaceView({ onPrint, onExcel }: ReportWorkspaceViewPro
           )}
           <Group justify="space-between" wrap="wrap" gap="xs">
             <AppButton leftSection={<IconPlayerPlay size={16} />} onClick={submit} loading={isBuilding}>
-              {labels.show}
+              {documentMode ? 'معاينة الوثيقة' : labels.show}
             </AppButton>
             <Group gap="xs">
               <AppButton variant="outline" leftSection={<IconPrinter size={16} />} onClick={onPrint} disabled={!ready}>

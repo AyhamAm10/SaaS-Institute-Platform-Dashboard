@@ -9,13 +9,13 @@ import { CATEGORY_META, PARAM_LABELS, reportsLabels as labels } from '../static-
 import { reportHref } from '../utils/reports.utils';
 
 /** One report of the catalog: what it shows, what it needs. Props only. */
-export function ReportCard({ report }: { report: ReportDefinition }) {
+export function ReportCard({ report, href }: { report: ReportDefinition; href?: string }) {
   const meta = CATEGORY_META[report.category];
   const Icon = meta.icon;
   const required = report.params.filter((p) => p.required);
 
   return (
-    <UnstyledButton component={Link} href={reportHref(report.key)} style={{ display: 'block', height: '100%' }}>
+    <UnstyledButton component={Link} href={href ?? reportHref(report.key)} style={{ display: 'block', height: '100%' }}>
       <AppSurface level={2} radius="lg" padding="md" interactive style={{ height: '100%' }}>
         <Stack gap="sm" h="100%" justify="space-between">
           <Stack gap={6}>

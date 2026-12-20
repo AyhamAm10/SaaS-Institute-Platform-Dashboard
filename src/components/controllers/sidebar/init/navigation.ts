@@ -11,6 +11,7 @@ import {
   IconCash,
   IconCalendarCheck,
   IconClipboardList,
+  IconFileCertificate,
   IconReportAnalytics,
   IconEyeCheck,
   IconUserHeart,
@@ -107,6 +108,13 @@ export const defaultNavigationConfig: NavItem[] = [
       { key: 'payments', label: 'الدفعات والإيصالات', href: '/payments', permission: PERMISSIONS.feesView },
       { key: 'overdue-installments', label: 'الأقساط المتأخرة', href: '/overdue-installments', permission: PERMISSIONS.feesView },
     ],
+  },
+  {
+    key: 'documents',
+    label: 'الوثائق',
+    icon: IconFileCertificate,
+    href: '/documents',
+    permission: PERMISSIONS.studentsView,
   },
   {
     // Every dashboard reader; the catalog itself is filtered by permission (D3)
