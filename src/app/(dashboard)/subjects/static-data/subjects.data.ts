@@ -25,6 +25,9 @@ export const subjectsLabels = {
   editDescription: 'تعديل اسم المادة الدراسية في المعهد',
 
   // Form fields
+  branch: 'الفرع الأكاديمي',
+  pickBranch: 'اختر الفرع الأكاديمي',
+  saved: 'تمت إضافة المادة. يمكنك إضافة مادة أخرى.',
   fieldNameLabel: 'اسم المادة الدراسية',
   fieldNamePlaceholder: 'مثال: الرياضيات، اللغة العربية، الفيزياء',
 

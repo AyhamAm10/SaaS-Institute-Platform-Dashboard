@@ -1,5 +1,6 @@
 'use client';
 
+import { subjectsLabels as formLabels } from './static-data/subjects.data';
 import { useCallback, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { useQueryClient } from '@tanstack/react-query';
@@ -87,6 +88,10 @@ export function SubjectsController() {
       hasError = true;
     }
 
+    if (!form.academicBranchId) {
+      store.getState().setFieldError('academicBranchId', formLabels.pickBranch);
+      hasError = true;
+    }
     if (hasError) return;
 
     store.getState().setIsSubmitting(true);
@@ -96,12 +101,19 @@ export function SubjectsController() {
           id: selectedSubject.id,
           payload: {
             name: form.name.trim(),
+            academicBranchId: Number(form.academicBranchId),
           },
         });
       } else {
         await createMutation.mutateAsync({
           name: form.name.trim(),
+          academicBranchId: Number(form.academicBranchId),
         });
+        if (store.getState().form === form) {
+          store.getState().setFormField('name', '');
+          store.getState().setGeneralSuccess(formLabels.saved);
+        }
+        return;
       }
 
       store.getState().closeDrawer();

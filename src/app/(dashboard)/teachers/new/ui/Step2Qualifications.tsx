@@ -29,7 +29,7 @@ export function Step2Qualifications({ academicBranches, subjects }: Step2Qualifi
     [academicBranches],
   );
 
-  const subjectOptions = useMemo(() => subjects.map((s) => ({ value: String(s.id), label: s.name })), [subjects]);
+  const subjectOptions = useMemo(() => subjects.filter(s => s.academicBranchId === stagedAcademicBranchId).map((s) => ({ value: String(s.id), label: s.name })), [subjects, stagedAcademicBranchId]);
 
   const handleAdd = () => {
     if (!stagedAcademicBranchId || !stagedSubjectId) return;
@@ -84,7 +84,7 @@ export function Step2Qualifications({ academicBranches, subjects }: Step2Qualifi
               placeholder="اختر الفرع الأكاديمي..."
               data={academicBranchOptions}
               value={stagedAcademicBranchId ? String(stagedAcademicBranchId) : null}
-              onChange={(val: string | null) => setStagedAcademicBranchId(val ? Number(val) : undefined)}
+              onChange={(val: string | null) => { setStagedAcademicBranchId(val ? Number(val) : undefined); setStagedSubjectId(undefined); }}
               searchable
               clearable
             />

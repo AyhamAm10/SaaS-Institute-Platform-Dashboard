@@ -123,7 +123,7 @@ export function QuerySync({ store }: { store: SectionsStore }) {
   }, [sectionSubjectsData, loadingSectionSubjects, drawerOpened, detailSectionId, syncSectionSubjects]);
 
   // 6. Institute Subjects query (Lazy: only when details drawer is open)
-  const { data: instituteSubjectsData } = useSubjectsQuery({ limit: 100 }, { enabled: drawerOpened });
+  const { data: instituteSubjectsData } = useSubjectsQuery({ limit: 100, academicBranchId: detailsData?.academicBranchId }, { enabled: drawerOpened && !!detailsData?.academicBranchId });
 
   useEffect(() => {
     if (drawerOpened && instituteSubjectsData?.data) {

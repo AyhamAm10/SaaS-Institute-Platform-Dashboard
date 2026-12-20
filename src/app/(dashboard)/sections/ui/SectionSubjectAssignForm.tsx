@@ -38,9 +38,9 @@ export function SectionSubjectAssignForm({ onAssign }: SectionSubjectAssignFormP
   const subjectOptions = useMemo(() => {
     const assigned = new Set(sectionSubjects?.map((s) => s.subjectId) ?? []);
     return (instituteSubjects ?? [])
-      .filter((s) => !assigned.has(s.id))
+      .filter((s) => s.academicBranchId === details?.academicBranchId && !assigned.has(s.id))
       .map((s) => ({ value: String(s.id), label: s.name }));
-  }, [sectionSubjects, instituteSubjects]);
+  }, [sectionSubjects, instituteSubjects, details?.academicBranchId]);
 
   // ── Teachers qualified for the selected subject in the section's academic branch.
   // Mirrors the backend rule (teacher_assignments), so every option can be saved.

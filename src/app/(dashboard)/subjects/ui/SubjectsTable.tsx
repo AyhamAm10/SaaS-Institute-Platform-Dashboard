@@ -33,6 +33,12 @@ export function getSubjectsColumns(
       ),
     },
     {
+      key: 'academicBranch',
+      title: subjectsLabels.branch,
+      exportValue: (subject) => subject.academicBranch?.name ?? '—',
+      render: (subject) => subject.academicBranch?.name ?? '—',
+    },
+    {
       key: 'sections',
       title: subjectsLabels.tableSectionsCount,
       exportValue: (s) => s._count?.sectionSubjects ?? 0,

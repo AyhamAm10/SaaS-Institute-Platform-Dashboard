@@ -2,7 +2,8 @@
 
 import { Alert, Stack } from '@mantine/core';
 import { IconAlertCircle, IconBook, IconCheck } from '@tabler/icons-react';
-import { AppDrawer, AppInput } from '@/src/components/controllers';
+import { useAcademicBranchesQuery } from '@/src/core/api';
+import { AppDrawer, AppInput, AppSelect } from '@/src/components/controllers';
 import { useSubjectsMirror } from '../store/useSubjectsMirror';
 import { subjectsLabels } from '../static-data/subjects.data';
 import { inputText } from '@/src/core/format';
@@ -30,6 +31,8 @@ export function SubjectDrawer({ onSubmit }: SubjectDrawerProps) {
   const setFormField = useSubjectsMirror('setFormField');
   const setGeneralError = useSubjectsMirror('setGeneralError');
 
+  const success = useSubjectsMirror('generalSuccess');
+  const { data: branches } = useAcademicBranchesQuery({ limit: 100 }, { enabled: opened });
   const isEdit = drawerMode === 'edit';
   const title = isEdit ? subjectsLabels.editTitle : subjectsLabels.createTitle;
   const description = isEdit ? subjectsLabels.editDescription : subjectsLabels.createDescription;
@@ -65,6 +68,17 @@ export function SubjectDrawer({ onSubmit }: SubjectDrawerProps) {
               </Alert>
             )}
 
+            {success && !form.name && <Alert color="green" role="status">{success}</Alert>}
+            <AppSelect
+              label={subjectsLabels.branch}
+              placeholder={subjectsLabels.pickBranch}
+              data={(branches?.data ?? []).map(b => ({ value: String(b.id), label: b.name }))}
+              value={form.academicBranchId || null}
+              onChange={(value: string | null) => setFormField('academicBranchId', value ?? '')}
+              error={formErrors.academicBranchId}
+              searchable
+              required
+            />
             <AppInput
               label={subjectsLabels.fieldNameLabel}
               placeholder={subjectsLabels.fieldNamePlaceholder}

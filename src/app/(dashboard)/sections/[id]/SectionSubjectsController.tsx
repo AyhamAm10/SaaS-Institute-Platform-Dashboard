@@ -31,7 +31,7 @@ export function SectionSubjectsController({ sectionId, academicBranchId }: Props
   const { can } = useAuth();
   const canManage = can(PERMISSIONS.academicManage);
   const plan = useSectionSubjectsQuery(sectionId);
-  const subjects = useSubjectsQuery({ limit: 100 }, { enabled: canManage });
+  const subjects = useSubjectsQuery({ limit: 100, academicBranchId }, { enabled: canManage });
   const [values, setValues] = useState<AssignValues>(EMPTY);
   const [error, setError] = useState<string | null>(null);
   const teachers = useTeachersQuery(

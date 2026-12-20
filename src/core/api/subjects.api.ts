@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from './client';
 
 export interface Subject {
+  academicBranchId: number | null;
+  academicBranch?: { id: number; name: string } | null;
   id: number;
   instituteId: number;
   name: string;
@@ -21,16 +23,19 @@ export interface PaginatedSubjects {
 }
 
 export interface SubjectsQueryParams {
+  academicBranchId?: number;
   page?: number;
   limit?: number;
   search?: string;
 }
 
 export interface CreateSubjectPayload {
+  academicBranchId: number;
   name: string;
 }
 
 export interface UpdateSubjectPayload {
+  academicBranchId?: number;
   name?: string;
 }
 

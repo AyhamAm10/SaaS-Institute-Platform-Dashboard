@@ -13,6 +13,7 @@ export interface TeacherFormState {
 
 /** Select option (value = id as string). */
 export interface TeacherOption {
+  academicBranchId?: number | null;
   value: string;
   label: string;
 }

@@ -39,11 +39,11 @@ export function TeacherQualificationsTab({
             placeholder="اختر الفرع الأكاديمي"
             data={academicBranchOptions}
             value={newAcademicBranchId ? String(newAcademicBranchId) : null}
-            onChange={(val: string | null) => setNewAcademicBranchId(val ? Number(val) : undefined)}
+            onChange={(val: string | null) => { setNewAcademicBranchId(val ? Number(val) : undefined); setNewSubjectId(undefined); }}
           />
           <AppSelect
             placeholder="اختر المادة الدراسية"
-            data={subjectOptions}
+            data={subjectOptions.filter(s => s.academicBranchId === newAcademicBranchId)}
             value={newSubjectId ? String(newSubjectId) : null}
             onChange={(val: string | null) => setNewSubjectId(val ? Number(val) : undefined)}
           />

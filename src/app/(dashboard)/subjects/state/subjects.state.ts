@@ -1,6 +1,7 @@
 import { Subject } from '@/src/core/api';
 
 export interface SubjectFormState {
+  academicBranchId: string;
   name: string;
 }
 

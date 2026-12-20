@@ -43,7 +43,7 @@ export function QualificationOptionsSync({ store }: { store: TeachersStore }) {
   useEffect(() => {
     sync(
       (branches?.data ?? []).map((b) => ({ value: String(b.id), label: b.name })),
-      (subjects?.data ?? []).map((s) => ({ value: String(s.id), label: s.name })),
+      (subjects?.data ?? []).map((s) => ({ value: String(s.id), label: s.name, academicBranchId: s.academicBranchId })),
     );
   }, [branches, subjects, sync]);
   return null;

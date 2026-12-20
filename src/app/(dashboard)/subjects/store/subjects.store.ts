@@ -11,6 +11,7 @@ import {
 export type SubjectsStore = ControllerStoreApi<SubjectsState>;
 
 const defaultFormState: SubjectFormState = {
+  academicBranchId: '',
   name: '',
 };
 
@@ -71,6 +72,7 @@ export function createSubjectsStore(): SubjectsStore {
         drawerMode: 'edit',
         selectedSubject: subject,
         form: {
+          academicBranchId: String(subject.academicBranchId ?? ''),
           name: subject.name,
         },
         formErrors: {},
