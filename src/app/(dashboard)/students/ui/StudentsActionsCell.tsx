@@ -1,6 +1,7 @@
 'use client';
 
 import { useStudentsMirror } from '../store/useStudentsMirror';
+import Link from 'next/link';
 import { Group, Menu } from '@mantine/core';
 import { IconCash, IconDotsVertical, IconEdit, IconSchool, IconTrash } from '@tabler/icons-react';
 import { Student } from '@/src/core/api';
@@ -24,7 +25,6 @@ export function StudentsActionsCell({
   onFinance,
 }: StudentsActionsCellProps) {
   const openEnrollment = useStudentsMirror('openEnrollment');
-  if (!access.canManage && !access.canSeeFees) return null;
   return (
     <Group justify="center" onClick={event => event.stopPropagation()}>
       <Menu shadow="md" width={190} position="bottom-end" radius="md">
@@ -34,6 +34,7 @@ export function StudentsActionsCell({
           </AppIconButton>
         </Menu.Target>
         <Menu.Dropdown>
+          <Menu.Item component={Link} href={'/printables?studentId='+student.id}>مطبوعات الطالب</Menu.Item>
           {access.canManage && (
             <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => openEnrollment(student)}>
               {studentsLabels.assignSection}

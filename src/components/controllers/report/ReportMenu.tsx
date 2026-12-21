@@ -50,6 +50,10 @@ export function ReportMenu({ keys, params, label = 'تقارير', compact }: Re
         )}
       </Menu.Target>
       <Menu.Dropdown>
+        <Menu.Item component={Link} href={reportLink('printables',params).replace('/reports/', '/')} leftSection={<IconFileDescription size={16} />}>
+          المطبوعات
+        </Menu.Item>
+        <Menu.Divider />
         {items.map((report) => (
           <Menu.Item
             key={report.key}

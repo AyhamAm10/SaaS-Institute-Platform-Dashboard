@@ -12,6 +12,7 @@ import {
   IconCalendarCheck,
   IconClipboardList,
   IconFileCertificate,
+  IconPrinter,
   IconReportAnalytics,
   IconEyeCheck,
   IconUserHeart,
@@ -125,6 +126,23 @@ export const defaultNavigationConfig: NavItem[] = [
     // the server's rule for reports (ANY_VIEW): not offered to a supervisor, who has none of these
     anyOf: [
       PERMISSIONS.dashboardView,
+      PERMISSIONS.studentsView,
+      PERMISSIONS.attendanceView,
+      PERMISSIONS.feesView,
+      PERMISSIONS.examsView,
+      PERMISSIONS.academicView,
+      PERMISSIONS.staffView,
+    ],
+  },
+  {
+    // Every dashboard reader; the catalog itself is filtered by permission (D3)
+    key: 'printables',
+    label: 'المطبوعات',
+    icon: IconPrinter,
+    href: '/printables',
+    // the server's rule for reports (ANY_VIEW): not offered to a supervisor, who has none of these
+    anyOf: [
+      PERMISSIONS.accountingView,
       PERMISSIONS.studentsView,
       PERMISSIONS.attendanceView,
       PERMISSIONS.feesView,

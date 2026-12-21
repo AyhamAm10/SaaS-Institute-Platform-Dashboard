@@ -1,5 +1,6 @@
 'use client';
 
+import { ReportMenu } from '@/src/components/controllers/report';
 import { ReactNode } from 'react';
 import { Group, Text } from '@mantine/core';
 import { IconEdit, IconStar, IconTrash } from '@tabler/icons-react';
@@ -109,6 +110,7 @@ export function getLookupColumns(
       align: 'center',
       render: (item) => (
         <Group gap="xs" justify="center" wrap="nowrap">
+          {config.key === 'buses' && <ReportMenu compact keys={['bus-roster']} params={{busId:item.id}} />}
           <AppIconButton variant="ghost" size="sm" label="تعديل" onClick={() => openEdit(item)}>
             <IconEdit size={15} />
           </AppIconButton>
