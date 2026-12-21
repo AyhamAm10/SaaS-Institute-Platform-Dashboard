@@ -20,7 +20,7 @@ export function WorksheetQuerySync({template,scope,back}:{template:Template;para
   const o=usePrintMirror('options'),change=usePrintMirror('change');
   const message=usePrintMirror('message'),notify=usePrintMirror('notify');
   const choices=useQuery({queryKey:['print-sections',scope],queryFn:sections,enabled:section});
-  const types=useQuery({queryKey:['print-types',scope],enabled:['marks','tests','final'].includes(k),
+  const types=useQuery({queryKey:['print-types',scope],enabled:!o.register&&['marks','tests','final'].includes(k),
     queryFn:()=>allPages(async page=>(await apiClient.get<{data:ExamType[];totalPages:number}>('/exam-types',{params:{page,limit:100}})).data)});
   const tests=useQuery({queryKey:['print-exams',scope,o.sections[0]],queryFn:()=>exams(Number(o.sections[0])),enabled:exam});
   const buses=useQuery({queryKey:['print-buses',scope],queryFn:allBuses,enabled:bus});
@@ -34,19 +34,19 @@ export function WorksheetQuerySync({template,scope,back}:{template:Template;para
   const subjectList=Array.from(new Map(sheets.flatMap(s=>s.subjectList??[]).map(s=>[s.id,s])).values());
   const people=Array.from(new Map(sheets.flatMap(s=>s.people).map(p=>[p.id,p])).values());
   const extra=Array.from(new Set(people.flatMap(p=>Object.keys(p.values??{}).filter(x=>x.startsWith('إضافي · ')))));
-  const issue=missingPeriod?'حدّد بداية الفترة الدراسية ونهايتها':k==='health-record'&&!o.info.length?'اختر الحقل الصحي المسجّل في بيانات الطلاب. إذا لم يكن متاحاً استخدم السجل اليدوي.':k==='notes'&&o.students.length!==1?'اختر طالباً واحداً. يتضمن الكشف الملاحظات الداخلية أيضاً.':!valid?'تاريخ النهاية يسبق البداية':k==='days'&&!dates(o.from,o.to,o.days).length?'حدّد يوماً أو فترة فيها أيام دوام ضمن سنة':
-    k==='tests'&&!o.subjects.length?'اختر المادة':sheets.some(s=>s.subjectList&&!s.subjectList.length&&['marks','final'].includes(k))?'توجد شعبة بلا مواد مسندة':'';
+  const issue=o.register&&o.month&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.month)?'أدخل الشهر والعام بصيغة 2026-11 أو اترك الحقل فارغاً':missingPeriod?'حدّد بداية الفترة الدراسية ونهايتها':k==='health-record'&&!o.info.length?'اختر الحقل الصحي المسجّل في بيانات الطلاب. إذا لم يكن متاحاً استخدم السجل اليدوي.':k==='notes'&&o.students.length!==1?'اختر طالباً واحداً. يتضمن الكشف الملاحظات الداخلية أيضاً.':!valid?'تاريخ النهاية يسبق البداية':k==='days'&&!dates(o.from,o.to,o.days).length?'حدّد يوماً أو فترة فيها أيام دوام ضمن سنة':
+    k==='tests'&&!o.subjects.length?'اختر المادة':!o.register&&sheets.some(s=>s.subjectList&&!s.subjectList.length&&['marks','final'].includes(k))?'توجد شعبة بلا مواد مسندة':'';
   const examType=types.data?.find(t=>String(t.id)===o.examType)?.name;
-  const pages=issue||data.isFetching||data.isError||choices.isError||tests.isError||buses.isError?[]:buildPages(k,template.title,sheets,examType?{...o,caption:[examType,o.caption].filter(Boolean).join(' · ')}:o,new Date(data.dataUpdatedAt).toISOString());
+  const pages=issue||data.isFetching||data.isError||choices.isError||tests.isError||buses.isError?[]:buildPages(k,template.title,sheets,examType&&!o.register?{...o,caption:[examType,o.caption].filter(Boolean).join(' · ')}:o,new Date(data.dataUpdatedAt).toISOString());
   const storage='layout-'+scope+'-'+k;
   function save(){
     const keys = Object.keys(defaultLayout) as (keyof typeof defaultLayout)[];
     const layout = Object.fromEntries(keys.map(key => [key, o[key]]));
-    try{localStorage.setItem(storage,JSON.stringify({...layout,fields:o.fields,info:o.info,days:o.days}));notify('تم حفظ تنسيق الورقة على هذا الجهاز');}
+    try{localStorage.setItem(storage,JSON.stringify({...layout,register:o.register,columnCount:o.columnCount,fields:o.fields,info:o.info,days:o.days}));notify('تم حفظ تنسيق الورقة على هذا الجهاز');}
     catch{notify('تعذّر حفظ التنسيق');}
   }
   function restore(){
-    try{const value=localStorage.getItem(storage);if(value){const saved=JSON.parse(value);const allowed=new Set([...Object.keys(defaultLayout),'fields','info','days']);change(Object.fromEntries(Object.entries(saved).filter(([key])=>allowed.has(key))));}else notify('لا يوجد تنسيق محفوظ');}
+    try{const value=localStorage.getItem(storage);if(value){const saved=JSON.parse(value);const allowed=new Set([...Object.keys(defaultLayout),'register','columnCount','fields','info','days']);change(Object.fromEntries(Object.entries(saved).filter(([key])=>allowed.has(key))));}else notify('لا يوجد تنسيق محفوظ');}
     catch{notify('تعذّرت استعادة التنسيق');}
   }
   async function excel(){

@@ -51,7 +51,10 @@ export const directoryFields=['اسم الأب','اسم الأم','هاتف ول
 export const defaultLayout={paper:'A4',orientation:'auto',height:9,count:16,header:true,logo:true,sign:true,sort:'name',max:true};
 export type Layout=typeof defaultLayout;
 export function initial(key:string) {
-  return {...defaultLayout,sections:[] as string[],students:[] as string[],subjects:[] as string[],
+  return {...defaultLayout,
+    register:key==='marks',month:'',columnCount:10,
+    ...(key==='marks'?{count:38,height:5.4,sign:false}:{}),
+    sections:[] as string[],students:[] as string[],subjects:[] as string[],
     track:'',exam:'',bus:'',teacher:'',from:'',to:'',customLayout:false,examType:'',caption:'',body:'',mode:key==='review'?'filled':'blank',limit:5,
     days:['0','1','2','3','4'],fields:templates.find(t=>t.key===key)?.fields.join(' | ')??'',
     info:formFor(key)?.info??(key==='health-record'?[]:key==='contacts'?directoryFields.slice(2,6):directoryFields.slice(0,3)),

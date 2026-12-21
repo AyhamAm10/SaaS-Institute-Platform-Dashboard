@@ -1,3 +1,4 @@
+import {registerPages} from './register';
 import {individual,formFor} from '../init/forms';
 import {studentForm} from './forms';
 import type { ReportDocument, ReportColumn, ReportRow } from '@/src/core/api/reports.api';
@@ -39,6 +40,10 @@ export function buildPages(key:string,title:string,sheets:Sheet[],o:Options,stam
     if(o.sort==='name') people.sort((a,b)=>a.name.localeCompare(b.name,'ar')||a.id-b.id);
     if(o.sort==='id') people.sort((a,b)=>a.id-b.id);
     if(o.sort==='date') people.sort((a,b)=>(a.enrolled??'').localeCompare(b.enrolled??''));
+    if(key==='marks'&&o.register){
+      pages.push(...registerPages(sheet.label,people,o,stamp));
+      continue;
+    }
     if(individual(key)){
       for(const person of people) pages.push(studentForm(key,title,sheet.label,person,o,stamp));
       continue;

@@ -1,0 +1,27 @@
+.register table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 9pt;
+  line-height: 1.15;
+  text-align: center;
+}
+.register table th, .register table tbody td {
+  border: .22mm solid var(--mantine-color-gray-6) !important;
+  padding: 0 .45mm !important;
+  height: var(--line-height);
+  overflow-wrap: anywhere;
+}
+.register table th {
+  font-weight: 600;
+  color: var(--mantine-color-dark-8);
+  background: var(--mantine-color-gray-1);
+  height: 6mm;
+}
+.register table tbody td:nth-child(2) {
+  text-align: right;
+  padding-inline-start: 1.2mm !important;
+}
+@media print {
+  .register table tbody tr { background: white !important; }
+}

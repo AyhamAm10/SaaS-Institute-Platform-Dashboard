@@ -8,7 +8,7 @@ const sheet={label:'أ',people,subjectList:[{id:3,name:'عربي',max:600},{id:4
 const stamp='2026-12-20T08:00:00Z';
 describe('Printable worksheets',()=>{
   it('prints separate groups, marks exemptions and preserves the source order',()=>{
-    const pages=buildPages('marks','رصد',[sheet,{...sheet,label:'ب'}],{...initial('marks'),count:1,sort:'id'},stamp);
+    const pages=buildPages('marks','رصد',[sheet,{...sheet,label:'ب'}],{...initial('marks'),register:false,count:1,sort:'id'},stamp);
     assert.equal(pages.length,4);
     assert.equal(pages[2].subtitle,'ب');
     const table=pages[1].blocks[0];
@@ -70,4 +70,19 @@ it('does not disclose values in free-text columns or treat negative health flags
   assert.equal(table.rows.length,1);
   assert.equal(table.rows[0].c0,'نعم');
   assert.equal(table.rows[0].c1,' ');
+});
+
+it('prints the blank monthly register with 38 students and repeats headings on the next page',()=>{
+  const roster=Array.from({length:39},(_,i)=>({id:i+1,name:'طالب '+i}));
+  const pages=buildPages('marks','رصد',[{label:'أ',people:roster}],{...initial('marks'),month:'2026-11',sort:'id'},stamp);
+  assert.equal(pages.length,2);
+  assert.equal(pages[0].orientation,'portrait');
+  const first=pages[0].blocks[0],last=pages[1].blocks[0];
+  assert.ok(first.type==='table'&&last.type==='table');
+  assert.equal(first.columns.length,13);
+  assert.equal(first.rows.length,40);
+  assert.equal(last.rows[2].n,39);
+  assert.equal(last.rows[0].field,'العنوان');
+  assert.equal(last.rows[1].field,'التاريخ');
+  assert.equal(first.rows[2].test0,undefined);
 });

@@ -31,7 +31,7 @@ function person(s:Student,labels?:Map<string,string>):Person{
   return {id:s.id,name:s.fullName,enrolled:s.createdAt,values};
 }
 export function sourceOptions(key:string,o:Options){
-  return {key,student:key==='notes'?Number(o.students[0]):0,sections:o.sections,exam:o.exam,bus:o.bus,teacher:o.teacher,
+  return {key,register:o.register,student:key==='notes'?Number(o.students[0]):0,sections:o.sections,exam:o.exam,bus:o.bus,teacher:o.teacher,
     mode:o.mode,limit:o.limit,from:['ranking','receipt','payroll','notes','attendance-log','absence-log','section-payments','first-term','year-end'].includes(key)?o.from:'',to:['ranking','receipt','payroll','notes','attendance-log','absence-log','section-payments','first-term','year-end'].includes(key)?o.to:'',subjects:['tests','oral','evaluation'].includes(key)?o.subjects:[]};
 }
 export async function loadSheets(q:ReturnType<typeof sourceOptions>,choices:{id:number;name:string}[],signal:AbortSignal):Promise<Sheet[]>{
@@ -98,7 +98,7 @@ export async function loadSheets(q:ReturnType<typeof sourceOptions>,choices:{id:
     }
     const roster=await getSectionRoster(sectionId);
     const active=roster.filter(r=>r.status===(key==='transfers'?'TRANSFERRED':'ACTIVE'));
-    const subjects=['marks','final','tests','evaluation','oral'].includes(key)?(await getSectionSubjects(sectionId))
+    const subjects=!q.register&&['marks','final','tests','evaluation','oral'].includes(key)?(await getSectionSubjects(sectionId))
       .map(s=>({id:s.subjectId,name:s.subject.name,max:s.subjectMax})):[];
     const info=new Map<number,Person>();
     if(directory){

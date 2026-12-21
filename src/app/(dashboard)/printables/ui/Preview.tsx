@@ -1,4 +1,5 @@
 'use client';
+import {MarkRegister} from './MarkRegister';
 import { Group,Image,Text } from '@mantine/core';
 import { AppReport } from '@/src/components/controllers';
 import { useQrDataUri } from '@/src/components/controllers/report/useQrDataUri';
@@ -16,6 +17,7 @@ export function Preview({pages,o}:{pages:ReportDocument[];o:Options}){
     {pages.map((doc,i)=><article key={i}>
       <AppReport document={doc} institute={institute&&!o.logo?{...institute,logoUrl:null}:institute}>
         <AppReport.Paper>
+          {doc.key==='blank-register'?<MarkRegister doc={doc} o={o} scope={scope} />:<>
           {(o.header||doc.verification)?<AppReport.Header/>:<Text fw={600}>{doc.title} · {doc.subtitle}</Text>}
           <Text size="xs" mb={6}>{scope.map(item=>item.label+' · '+item.value).join('   /   ')}</Text>
           <Group justify="space-between"><AppReport.Meta/>
@@ -23,6 +25,7 @@ export function Preview({pages,o}:{pages:ReportDocument[];o:Options}){
           </Group>
           <AppReport.Body/>
           {doc.verification&&<AppReport.Footer/>}
+          </>}
           <Text size="xs" ta="end" mt="xs">{i+1} / {pages.length}</Text>
         </AppReport.Paper>
       </AppReport>
