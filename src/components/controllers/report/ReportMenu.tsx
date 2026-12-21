@@ -30,6 +30,12 @@ export function ReportMenu({ keys, params, label = 'تقارير', compact }: Re
     const report = data?.find((r) => r.key === key);
     return report ? [report] : [];
   });
+  const catalog = data ?? [];
+  const canPrint = catalog.some(r=>['section-roster','attendance-sheet','mark-entry-sheet'].includes(r.key));
+  const canIssue = catalog.some(r=>r.key==='student-attendance-certificate');
+  const query = new URLSearchParams();
+  for(const [key,value] of Object.entries(params)) if(value!=null) query.set(key,String(value));
+  const suffix=query.size?'?'+query.toString():'';
   if (items.length === 0) return null;
 
   return (
@@ -50,15 +56,17 @@ export function ReportMenu({ keys, params, label = 'تقارير', compact }: Re
         )}
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Item component={Link} href={reportLink('printables',params).replace('/reports/', '/')} leftSection={<IconFileDescription size={16} />}>
-          المطبوعات
-        </Menu.Item>
+        <Menu.Item component={Link} href={'/reports'+suffix} leftSection={<IconReportAnalytics size={16}/>}>التقارير</Menu.Item>
+        {canPrint&&<Menu.Item component={Link} href={'/printables'+suffix} leftSection={<IconFileDescription size={16}/>}>المطبوعات</Menu.Item>}
+        {canIssue&&params.studentId&&<Menu.Item component={Link} href={'/documents'+suffix}>الوثائق</Menu.Item>}
         <Menu.Divider />
         {items.map((report) => (
           <Menu.Item
             key={report.key}
             component={Link}
-            href={reportLink(report.key, params)}
+            href={report.key==='mark-entry-sheet'?'/printables?sheet=exam&'+query.toString():
+              report.key==='attendance-sheet'?'/printables?sheet=days&'+query.toString():
+              reportLink(report.key, params)}
             leftSection={<IconFileDescription size={16} />}
           >
             <Text size="sm" fw={500}>

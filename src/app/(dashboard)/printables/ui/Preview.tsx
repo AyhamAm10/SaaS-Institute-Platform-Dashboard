@@ -16,12 +16,13 @@ export function Preview({pages,o}:{pages:ReportDocument[];o:Options}){
     {pages.map((doc,i)=><article key={i}>
       <AppReport document={doc} institute={institute&&!o.logo?{...institute,logoUrl:null}:institute}>
         <AppReport.Paper>
-          {o.header?<AppReport.Header/>:<Text fw={600}>{doc.title} · {doc.subtitle}</Text>}
+          {(o.header||doc.verification)?<AppReport.Header/>:<Text fw={600}>{doc.title} · {doc.subtitle}</Text>}
           <Text size="xs" mb={6}>{scope.map(item=>item.label+' · '+item.value).join('   /   ')}</Text>
           <Group justify="space-between"><AppReport.Meta/>
             {qr&&<Group gap={4}><Text size="xs">إدخال العلامات</Text><Image src={qr} alt="رابط الاختبار" w={60} h={60}/></Group>}
           </Group>
           <AppReport.Body/>
+          {doc.verification&&<AppReport.Footer/>}
           <Text size="xs" ta="end" mt="xs">{i+1} / {pages.length}</Text>
         </AppReport.Paper>
       </AppReport>
@@ -32,7 +33,7 @@ export function Preview({pages,o}:{pages:ReportDocument[];o:Options}){
       .worksheet-pages tbody tr:nth-child(even){background:var(--mantine-color-gray-0)}
       .worksheet-pages th {overflow-wrap:anywhere}
       @media print {
-        body:has(.worksheet-pages) > :not(:has(.worksheet-pages)),body :has(.worksheet-pages) > :not(:has(.worksheet-pages)):not(.worksheet-pages) {display:none!important}
+        body:has(.worksheet-pages) > :not(:has(.worksheet-pages)):not(.worksheet-pages),body :has(.worksheet-pages) > :not(:has(.worksheet-pages)):not(.worksheet-pages) {display:none!important}
         body:has(.worksheet-pages) *:has(.worksheet-pages),html:has(.worksheet-pages),body:has(.worksheet-pages) {display:block!important;position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;transform:none!important;background:white!important}
         .worksheet-pages article+article {break-before:page;margin:0}
         .worksheet-pages .report-paper {max-width:none!important}

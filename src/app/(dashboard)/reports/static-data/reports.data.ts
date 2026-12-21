@@ -12,7 +12,7 @@ import type { ReportCategory, ReportParamKind } from '@/src/core/api';
 
 /** Labels of the reports center and workspace (D3). */
 export const reportsLabels = {
-  title: 'التقارير والطباعة',
+  title: 'التقارير',
   description: 'كل تقارير المعهد في مكان واحد: معاينة، طباعة PDF، وتصدير Excel',
   search: 'ابحث عن تقرير...',
   all: 'الكل',

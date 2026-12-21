@@ -23,10 +23,12 @@ export function ReportWorkspaceView({ onPrint, onExcel }: ReportWorkspaceViewPro
   const isExporting = useWorkspaceMirror('isExporting');
   const exportError = useWorkspaceMirror('exportError');
   const submit = useWorkspaceMirror('submit');
-  const documentMode = isStudentDocument(useWorkspaceMirror('reportKey'));
+  const key=useWorkspaceMirror('reportKey');
+  const documentMode=isStudentDocument(key);
+  const manual=['attendance-sheet','mark-entry-sheet'].includes(key);
   const back = (
-    <AppButton variant="outline" href={documentMode ? '/documents' : '/reports'} leftSection={<IconArrowRight size={16} />}>
-      {documentMode ? 'العودة إلى الوثائق' : labels.back}
+    <AppButton variant="outline" href={documentMode ? '/documents' : manual ? '/printables' : '/reports'} leftSection={<IconArrowRight size={16} />}>
+      {documentMode ? 'العودة إلى الوثائق' : manual ? 'العودة إلى المطبوعات' : labels.back}
     </AppButton>
   );
 

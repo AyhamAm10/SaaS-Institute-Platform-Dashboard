@@ -46,7 +46,7 @@ export const resolveActiveSections = findInitialOpenedSections;
 export function filterNavigation(items: NavItem[], can: (permission: Permission) => boolean): NavItem[] {
   return items.flatMap((item) => {
     if (item.subItems?.length) {
-      const subItems = item.subItems.filter((sub) => !sub.permission || can(sub.permission));
+      const subItems = item.subItems.filter((sub) => sub.anyOf ? sub.anyOf.some(can) : !sub.permission || can(sub.permission));
       return subItems.length > 0 ? [{ ...item, subItems }] : [];
     }
     if (item.anyOf) return item.anyOf.some(can) ? [item] : [];

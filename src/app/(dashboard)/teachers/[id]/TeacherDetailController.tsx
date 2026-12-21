@@ -94,7 +94,7 @@ export function TeacherDetailController({ teacherId }: { teacherId: number }) {
           {can(PERMISSIONS.accountingView) && (
             <>
             <AppButton variant="outline" href={'/accounting?person=' + teacher.userId}>المستحقات</AppButton>
-            <AppButton variant="outline" href={'/printables?sheet=payroll&teacherId='+teacher.id}>طباعة المستحقات</AppButton>
+            <AppButton variant="outline" href={'/reports?sheet=payroll&teacherId='+teacher.id}>طباعة المستحقات</AppButton>
             </>
           )}
           {can(PERMISSIONS.staffManage) && (

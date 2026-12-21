@@ -1,4 +1,5 @@
 'use client';
+import {PrintContext,createPrintStore} from '../../printables/store/printables.store';
 
 import { useCallback, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
@@ -105,6 +106,7 @@ function StudentsSync({ store }: SyncProps) {
  * it with parameters in the URL, and it then builds at once.
  */
 export function ReportWorkspaceController({ reportKey, initialForm }: { reportKey: string; initialForm: ReportForm }) {
+  const [layout] = useState(()=>createPrintStore());
   const [store] = useState(() => createReportWorkspaceStore(reportKey, initialForm));
   const definition = useStore(store, (s) => s.definition);
   const kinds = new Set(definition?.params.map((p) => p.kind) ?? []);
@@ -112,8 +114,9 @@ export function ReportWorkspaceController({ reportKey, initialForm }: { reportKe
 
   const handlePrint = useCallback(() => {
     const { submitted } = store.getState();
+    if (submitted && layout.getState().options.customLayout) { window.print(); return; }
     if (submitted) window.open(reportPrintHref(reportKey, submitted), '_blank');
-  }, [store, reportKey]);
+  }, [store, reportKey, layout]);
 
   const handleExcel = useCallback(async () => {
     const { submitted, setExporting } = store.getState();
@@ -136,7 +139,7 @@ export function ReportWorkspaceController({ reportKey, initialForm }: { reportKe
       {kinds.has('exam') && <ExamsSync store={store} />}
       {kinds.has('student') && <StudentsSync store={store} />}
       {needsReferences && <ReferenceOptionsReportSync store={store} />}
-      <ReportWorkspaceView onPrint={handlePrint} onExcel={handleExcel} />
+      <PrintContext.Provider value={layout}><ReportWorkspaceView onPrint={handlePrint} onExcel={handleExcel} /></PrintContext.Provider>
     </ReportWorkspaceContext.Provider>
   );
 }

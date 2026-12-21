@@ -52,7 +52,7 @@ export function buildPages(key:string,title:string,sheets:Sheet[],o:Options,stam
       ...(matrix?subjects.map(s=>s.name+(o.max&&s.max!=null?' / '+s.max:'')):[]),
       ...(key==='days'?dates(o.from,o.to,o.days):[]),
       ...recorded,
-      ...(key==='exam'&&o.mode==='filled'?['العلامة','غائب','ملاحظات']:o.fields.split('|')).map(f=>f.trim()).filter(Boolean),
+      ...((key==='exam'||key==='review')&&o.mode==='filled'?['العلامة','غائب','ملاحظات']:o.fields.split('|')).map(f=>f.trim()).filter(Boolean),
     ];
     const orientation=o.orientation==='auto'?(fields.length>4?'landscape':'portrait'):o.orientation==='portrait'?'portrait':'landscape';
     const wide=orientation==='landscape';
@@ -67,7 +67,7 @@ export function buildPages(key:string,title:string,sheets:Sheet[],o:Options,stam
         const row:ReportRow={n:index+1,person:p.name};
         for(const {label,i} of band){
           const disabled=matrix&&subjects[i]&&p.subjects&&!p.subjects.includes(subjects[i].id);
-          const filled=key==='exam'?o.mode==='filled'&&i<2:i<recorded.length;
+          const filled=(key==='exam'||key==='review')?o.mode==='filled'&&i<2:i<recorded.length;
           row['c'+i]=disabled?'—':filled?p.values?.[label]??' ':' ';
         }
         return row;

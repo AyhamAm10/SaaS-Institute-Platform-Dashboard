@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { RenderUi } from './render-ui';
 
 export const metadata: Metadata = {
-  title: 'التقارير والطباعة | منصة إدارة المنظومة التعليمية',
+  title: 'التقارير | منصة إدارة المنظومة التعليمية',
   description: 'تقارير المعهد: معاينة وطباعة وتصدير',
 };
 

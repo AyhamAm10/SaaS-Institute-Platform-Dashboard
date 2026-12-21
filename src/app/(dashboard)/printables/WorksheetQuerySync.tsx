@@ -14,9 +14,9 @@ import { Worksheet } from './ui/Worksheet';
 
 export function WorksheetQuerySync({template,scope,back}:{template:Template;params:ReportParams;scope:string;back:string}){
   const k=template.key;
-  const exam=['exam','delivery'].includes(k);
+  const exam=['exam','review','delivery'].includes(k);
   const bus=template.group===5;
-  const section=!bus&&!['unassigned','payroll'].includes(k);
+  const section=!bus&&!['unassigned','receipt','payroll'].includes(k);
   const o=usePrintMirror('options'),change=usePrintMirror('change');
   const message=usePrintMirror('message'),notify=usePrintMirror('notify');
   const choices=useQuery({queryKey:['print-sections',scope],queryFn:sections,enabled:section});

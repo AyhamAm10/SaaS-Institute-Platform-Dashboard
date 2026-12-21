@@ -11,8 +11,6 @@ import {
   IconCash,
   IconCalendarCheck,
   IconClipboardList,
-  IconFileCertificate,
-  IconPrinter,
   IconReportAnalytics,
   IconEyeCheck,
   IconUserHeart,
@@ -27,6 +25,7 @@ export interface NavSubItem {
   badge?: string | number;
   /** Permission needed to see the entry and open the page (role.md §8.6). */
   permission?: Permission;
+  anyOf?: Permission[];
 }
 
 export interface NavItem {
@@ -111,44 +110,20 @@ export const defaultNavigationConfig: NavItem[] = [
     ],
   },
   {
-    key: 'documents',
-    label: 'الوثائق',
-    icon: IconFileCertificate,
-    href: '/documents',
-    permission: PERMISSIONS.studentsView,
-  },
-  {
-    // Every dashboard reader; the catalog itself is filtered by permission (D3)
-    key: 'reports',
-    label: 'التقارير والطباعة',
+    key: 'reporting',
+    label: 'التقارير والمستندات',
     icon: IconReportAnalytics,
-    href: '/reports',
-    // the server's rule for reports (ANY_VIEW): not offered to a supervisor, who has none of these
-    anyOf: [
-      PERMISSIONS.dashboardView,
-      PERMISSIONS.studentsView,
-      PERMISSIONS.attendanceView,
-      PERMISSIONS.feesView,
-      PERMISSIONS.examsView,
-      PERMISSIONS.academicView,
-      PERMISSIONS.staffView,
-    ],
-  },
-  {
-    // Every dashboard reader; the catalog itself is filtered by permission (D3)
-    key: 'printables',
-    label: 'المطبوعات',
-    icon: IconPrinter,
-    href: '/printables',
-    // the server's rule for reports (ANY_VIEW): not offered to a supervisor, who has none of these
-    anyOf: [
-      PERMISSIONS.accountingView,
-      PERMISSIONS.studentsView,
-      PERMISSIONS.attendanceView,
-      PERMISSIONS.feesView,
-      PERMISSIONS.examsView,
-      PERMISSIONS.academicView,
-      PERMISSIONS.staffView,
+    subItems: [
+      {
+        key: 'reports', label: 'التقارير', href: '/reports',
+        anyOf: [PERMISSIONS.dashboardView, PERMISSIONS.studentsView, PERMISSIONS.attendanceView,
+          PERMISSIONS.feesView, PERMISSIONS.examsView, PERMISSIONS.academicView, PERMISSIONS.staffView, PERMISSIONS.accountingView],
+      },
+      {
+        key: 'printables', label: 'المطبوعات', href: '/printables',
+        anyOf: [PERMISSIONS.studentsView, PERMISSIONS.attendanceView, PERMISSIONS.examsView, PERMISSIONS.accountingView],
+      },
+      { key: 'documents', label: 'الوثائق', href: '/documents', permission: PERMISSIONS.studentsView },
     ],
   },
   {

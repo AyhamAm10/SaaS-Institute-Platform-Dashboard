@@ -32,7 +32,7 @@ function person(s:Student,labels?:Map<string,string>):Person{
 }
 export function sourceOptions(key:string,o:Options){
   return {key,student:key==='notes'?Number(o.students[0]):0,sections:o.sections,exam:o.exam,bus:o.bus,teacher:o.teacher,
-    mode:o.mode,limit:o.limit,from:['ranking','payroll','notes','attendance-log','absence-log','section-payments','first-term','year-end'].includes(key)?o.from:'',to:['ranking','payroll','notes','attendance-log','absence-log','section-payments','first-term','year-end'].includes(key)?o.to:'',subjects:['tests','oral','evaluation'].includes(key)?o.subjects:[]};
+    mode:o.mode,limit:o.limit,from:['ranking','receipt','payroll','notes','attendance-log','absence-log','section-payments','first-term','year-end'].includes(key)?o.from:'',to:['ranking','receipt','payroll','notes','attendance-log','absence-log','section-payments','first-term','year-end'].includes(key)?o.to:'',subjects:['tests','oral','evaluation'].includes(key)?o.subjects:[]};
 }
 export async function loadSheets(q:ReturnType<typeof sourceOptions>,choices:{id:number;name:string}[],signal:AbortSignal):Promise<Sheet[]>{
   const {key,mode}=q;
@@ -40,19 +40,20 @@ export async function loadSheets(q:ReturnType<typeof sourceOptions>,choices:{id:
     const rows=await allPages(page=>getPayments({page,limit:100,status:'ACTIVE',from:q.from||undefined,to:q.to||undefined}));
     return paymentSheets(rows,q.sections,choices);
   }
-  if(key==='payroll'){
+  if(key==='payroll'||key==='receipt'){
     const ledger=await fetchLedger(q.from||null,q.to||null,signal);
     if(!ledger?.book) throw Error('لم يتم تجهيز الحسابات');
     const people:Person[]=[];
     for(const p of ledger.people){
       if(!p.teacher||q.teacher&&p.teacher.id!==Number(q.teacher)) continue;
+      if(key==='receipt'){people.push({id:p.id,name:p.fullName});continue;}
       for(const s of ledger.statements.filter(s=>s.person===p.id)){
         people.push({id:p.id,name:p.fullName,values:{العملة:s.currency,المستحق:s.due,السلفة:s.advance}});
       }
     }
-    return [{label:'الأرصدة حتى '+ledger.to,personLabel:'المدرس',columns:['العملة','المستحق','السلفة','المسلّم','التوقيع'],people}];
+    return [{label:'الأرصدة حتى '+ledger.to,personLabel:'المدرس',columns:key==='receipt'?[]:['العملة','المستحق','السلفة'],people}];
   }
-  if(key==='exam'||key==='delivery'){
+  if(key==='exam'||key==='review'||key==='delivery'){
     const {exam,rows}=await getExamSheet(Number(q.exam));
     const people=rows.filter(r=>r.eligible&&(mode!=='missing'||!r.result||r.result.status==='PENDING')).map(r=>({
       id:r.student.id,name:r.student.fullName,values:mode==='filled'?{العلامة:r.result?.mark??null,غائب:r.result?.status==='ABSENT'?'نعم':' '}:undefined

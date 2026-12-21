@@ -34,6 +34,8 @@ export function StudentsActionsCell({
           </AppIconButton>
         </Menu.Target>
         <Menu.Dropdown>
+          <Menu.Item component={Link} href={'/reports?studentId='+student.id}>تقارير الطالب</Menu.Item>
+          <Menu.Item component={Link} href={'/documents?studentId='+student.id}>وثائق الطالب</Menu.Item>
           <Menu.Item component={Link} href={'/printables?studentId='+student.id}>مطبوعات الطالب</Menu.Item>
           {access.canManage && (
             <Menu.Item leftSection={<IconSchool size={16} />} onClick={() => openEnrollment(student)}>

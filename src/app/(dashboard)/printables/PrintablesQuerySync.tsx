@@ -3,7 +3,7 @@ import { usePrintMirror } from './store/printables.store';
 import { useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { Alert, Center, Group, Loader, SimpleGrid, Stack, Text } from '@mantine/core';
-import { IconPrinter } from '@tabler/icons-react';
+import { IconPrinter,IconReportAnalytics,IconFileCertificate } from '@tabler/icons-react';
 import { inputText } from '@/src/core/format';
 import { AppInput,AppButton, AppPageHeader } from '@/src/components/controllers';
 import { useAuth,PERMISSIONS } from '@/src/core/auth';
@@ -12,10 +12,14 @@ import { useReportCatalogQuery,type ReportDefinition,type ReportParams } from '@
 import { getStudentById } from '@/src/core/api/students.api';
 import { reportLink } from '@/src/components/controllers/report/init/report-link';
 import { ReportCard } from '../reports/ui/ReportCard';
+import { usePathname,redirect } from 'next/navigation';
+import { catalogCenter,centers,destination,reportGroup,reportGroups,type Center } from './init/centers';
 import { groups,templates } from './init/templates';
 import { WorksheetController } from './WorksheetController';
 
 export function PrintablesQuerySync(){
+  const path=usePathname();
+  const center:Center=path==='/reports'?'reports':path==='/documents'?'documents':'printables';
   const search=useSearchParams();
   const {can,user}=useAuth();
   const branch=useOperationalContextStore(s=>s.activeBranchId);
@@ -44,28 +48,42 @@ export function PrintablesQuerySync(){
   };
   if(catalog.isLoading||student.isLoading) return <Center py="xl"><Loader /></Center>;
   if(catalog.isError||student.isError) return <Alert color="red">تعذّر تحميل المطبوعات أو بيانات الطالب</Alert>;
-  const base=reportLink('printables',params).replace('/reports/','/');
+  const query=new URLSearchParams(search.toString());
+  if(active&&destination(active.key)!==center) redirect('/'+destination(active.key)+'?'+query.toString());
+  query.delete('sheet');
+  const base='/'+center+(query.size?'?'+query.toString():'');
   if(active) return <WorksheetController key={scope+search.toString()} scope={scope} template={active} back={base}
     params={{...params,sectionId:params.sectionId??enrollment?.sectionId}} />;
-  const matches=(r:ReportDefinition)=>[r.title,r.description].join(' ').includes(filter.trim());
-  const cards=available.map(t=>({key:t.key,title:t.title,description:t.fields.join(' · ')||'تخصيص الأعمدة ومعاينة الورقة قبل الطباعة',category:'sheets' as const,permission:'',params:[],group:t.group})).filter(matches);
-  const grid=(items:typeof cards)=> <SimpleGrid cols={{base:1,sm:2,lg:3}}>{items.map(t=>
-    <Stack key={t.key} gap={4}>
-      <ReportCard report={t} href={base+(base.includes('?')?'&':'?')+'sheet='+t.key}/>
-      <AppButton variant="outline" onClick={()=>toggle(t.key)}>{stars.includes(t.key)?'★ إزالة من المفضلة':'☆ حفظ بالمفضلة'}</AppButton>
+  const Icon={reports:IconReportAnalytics,documents:IconFileCertificate,printables:IconPrinter}[center];
+  const labels=center==='reports'?reportGroups:center==='documents'?['وثائق الطالب','نماذج المعهد الداخلية']:groups;
+  const items:{report:ReportDefinition;group:number;href:string}[]=available.filter(t=>destination(t.key)===center).map(t=>({
+    group:center==='reports'?reportGroup(t.key):center==='documents'?1:t.group,
+    report:{key:t.key,title:t.title,description:t.fields.join(' · ')||centers[center][1],category:'sheets',permission:'',params:[]},
+    href:base+(query.size?'&':'?')+'sheet='+t.key,
+  }));
+  for(const report of reports){
+    if(catalogCenter(report.key)!==center||['mark-entry-sheet','attendance-sheet','attendance-log'].includes(report.key)) continue;
+    const known=Object.fromEntries(Object.entries(params).filter(([k])=>report.params.some(p=>p.kind+'Id'===k)));
+    const href=reportLink(report.key,known);
+    items.push({report,group:center==='documents'?0:reportGroup(report.key),href:center==='documents'?href.replace('/reports/','/documents/'):href});
+  }
+  const visible=items.filter(({report,group})=>[report.title,report.description,labels[group]].join(' ').includes(filter.trim()));
+  const grid=(list:typeof items)=><SimpleGrid cols={{base:1,sm:2,lg:3}}>{list.map(({report,href})=>
+    <Stack key={report.key} gap={4}>
+      <ReportCard report={report} href={href}/>
+      <AppButton variant="outline" onClick={()=>toggle(report.key)}>{stars.includes(report.key)?'★ إزالة من المفضلة':'☆ حفظ بالمفضلة'}</AppButton>
     </Stack>)}</SimpleGrid>;
-  const filled=reports.filter(matches).filter(r=>!['student-attendance-certificate','student-weekly-schedule','attendance-log'].includes(r.key));
+  const starred=visible.filter(i=>stars.includes(i.report.key));
   return <Stack gap="lg">
-    <AppPageHeader title="المطبوعات" icon={<IconPrinter size={22}/>} description="اختر ورقة للتعبئة اليدوية أو كشفاً من البيانات المسجّلة."/>
-    <Group><AppInput placeholder="ابحث عن مطبوعة…" value={filter} onChange={e=>setFilter(inputText(e))}/>
-      <AppButton href="/documents" variant="outline">الوثائق</AppButton>
-      {Object.keys(params).length>0&&<AppButton href="/printables" variant="outline">إلغاء التحديد {student.data?.fullName}</AppButton>}
+    <AppPageHeader title={centers[center][0]} icon={<Icon size={22}/>} description={centers[center][1]}/>
+    <Group><AppInput placeholder={'بحث في '+centers[center][0]} value={filter} onChange={e=>setFilter(inputText(e))}/>
+      {query.size>0&&<AppButton href={'/'+center} variant="outline">إلغاء التحديد {student.data?.fullName}</AppButton>}
     </Group>
-    {cards.some(t=>stars.includes(t.key))&&<><Text fw={600}>المفضلة</Text>{grid(cards.filter(t=>stars.includes(t.key)))}</>}
-    {groups.map((label,i)=>cards.some(t=>t.group===i)&&<Stack key={label}><Text fw={600} size="lg">{label}</Text>{grid(cards.filter(t=>t.group===i))}</Stack>)}
-    {filled.length>0&&<><Text fw={600} size="lg">كشوف من البيانات المسجّلة</Text>
-      <SimpleGrid cols={{base:1,sm:2,lg:3}}>{filled.map(report=><ReportCard key={report.key} report={report}
-        href={reportLink(report.key,Object.fromEntries(Object.entries(params).filter(([k])=>report.params.some(p=>p.kind+'Id'===k))))}/>)}</SimpleGrid></>}
-    {!cards.length&&!filled.length&&<Text>لا توجد مطبوعات مطابقة</Text>}
+    {!!starred.length&&<><Text fw={600}>المفضلة</Text>{grid(starred)}</>}
+    {labels.map((label,i)=>{
+      const list=visible.filter(item=>item.group===i&&!stars.includes(item.report.key));
+      return list.length?<Stack key={label}><Text fw={600} size="lg">{label}</Text>{grid(list)}</Stack>:null;
+    })}
+    {!visible.length&&<Text>لا توجد نتائج مطابقة</Text>}
   </Stack>;
 }

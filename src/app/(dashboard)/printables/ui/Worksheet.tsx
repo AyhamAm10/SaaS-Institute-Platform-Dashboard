@@ -1,5 +1,6 @@
 'use client';
-import { Checkbox,Group,SimpleGrid,Stack } from '@mantine/core';
+import {LayoutFields} from './LayoutFields';
+import { Group,SimpleGrid,Stack } from '@mantine/core';
 import { IconPrinter } from '@tabler/icons-react';
 import { inputText } from '@/src/core/format';
 import { AppInput,AppButton,AppDatePicker,AppPageHeader,AppSelect,AppSurface } from '@/src/components/controllers';
@@ -11,7 +12,7 @@ import { Preview } from './Preview';
 
 function Header({template,back}:{template:Template;back:string}){
   return <Group justify="space-between"><AppPageHeader title={template.title} description="تتحدث المعاينة عند تغيير الخيارات." icon={<IconPrinter size={22}/>}/>
-    <AppButton href={back} variant="outline">كل المطبوعات</AppButton></Group>;
+    <AppButton href={back} variant="outline">{back.startsWith('/documents')?'كل الوثائق':back.startsWith('/reports')?'كل التقارير':'كل المطبوعات'}</AppButton></Group>;
 }
 function MultiSelect({label,data,value,onChange,placeholder}:{
   label:string;data:(string|{label:string;value:string})[];value:string[];onChange:(ids:string[])=>void;
@@ -44,6 +45,7 @@ function Options({template,o,change,section,bus,exam,types,sections,tests,buses,
   const one=['tests','evaluation','oral'].includes(k);
   return <AppSurface level={2} radius="lg" padding="md"><Stack>
     <SimpleGrid cols={{base:1,sm:2,lg:3}}>
+      {['exam','days'].includes(template.key)&&<AppButton variant="outline" href={template.key==='exam'?'/reports/mark-entry-sheet'+(o.exam?'?examId='+o.exam:''):'/reports/attendance-sheet'+(o.sections[0]?'?sectionId='+o.sections[0]:'')}>فتح النموذج القياسي</AppButton>}
       {section&&<AppSelect label="الفرع الأكاديمي" clearable searchable data={items(tracks)} value={o.track||null}
         onChange={(v:string|null)=>change({track:v??'',sections:[],exam:'',students:[],subjects:[]})}/>}
       {section&&(exam?<AppSelect label="الشعبة" clearable searchable data={items(choices)} value={o.sections[0]??null} onChange={(v:string|null)=>assign(v?[v]:[])}/>:
@@ -52,15 +54,15 @@ function Options({template,o,change,section,bus,exam,types,sections,tests,buses,
       {exam&&<AppSelect label="الاختبار" searchable data={tests.map(t=>({value:String(t.id),label:[t.section.name,t.title,t.examDate.slice(0,10)].join(' · ')}))}
         value={o.exam||null} onChange={(v:string|null)=>change({exam:v??'',students:[]})}/>}
       {bus&&<AppSelect label="الحافلة" searchable data={items(buses)} value={o.bus||null} onChange={(v:string|null)=>change({bus:v??'',students:[]})}/>}
-      {k==='exam'&&<AppSelect label="العلامات" value={o.mode} onChange={(v:string|null)=>change({mode:v??'blank',students:[]})}
-        data={[{value:'blank',label:'فارغة'},{value:'filled',label:'مراجعة المسجّل'},{value:'missing',label:'غير المرصودة فقط'}]}/>}
+      {k==='review'&&<AppSelect label="العلامات" value={o.mode} onChange={(v:string|null)=>change({mode:v??'filled',students:[]})}
+        data={[{value:'filled',label:'مراجعة المسجّل'},{value:'missing',label:'غير المرصودة فقط'}]}/>}
       {k==='ranking'&&<><AppSelect label="الترتيب" value={o.mode} onChange={(v:string|null)=>change({mode:v??'blank'})}
         data={[{value:'blank',label:'الجميع'},{value:'combined',label:'ترتيب موحّد للشعب المختارة'},{value:'top',label:'الأوائل'},{value:'bottom',label:'الأقل معدلاً'}]}/>
         <AppInput type="number" label="عدد الطلاب لكل شعبة" value={o.limit} onChange={v=>change({limit:Math.max(1,Number(inputText(v))||1)})}/></>}
       {!!types.length&&<AppSelect label="نوع الاختبار" data={items(types)} clearable value={o.examType||null} onChange={(v:string|null)=>change({examType:v??''})}/>}
       {one&&<AppSelect label="المادة" searchable clearable data={items(subjectList)} value={o.subjects[0]??null} onChange={(v:string|null)=>change({subjects:v?[v]:[],students:[]})}/>}
       {['marks','final'].includes(k)&&<MultiSelect label="المواد" placeholder="كل مواد الشعبة" searchable clearable data={items(subjectList)} value={o.subjects} onChange={subjects=>change({subjects})}/>}
-      {!['ranking','payroll','notes','first-term','year-end'].includes(k)&&<MultiSelect label="الطلاب" placeholder="الجميع" searchable clearable data={items(people.map(p=>({...p,name:p.name+' · '+p.id})))} value={o.students} onChange={students=>change({students})}/>}
+      {!['ranking','receipt','payroll','notes','first-term','year-end'].includes(k)&&<MultiSelect label="الطلاب" placeholder="الجميع" searchable clearable data={items(people.map(p=>({...p,name:p.name+' · '+p.id})))} value={o.students} onChange={students=>change({students})}/>}
       {k==='health-record'&&<AppSelect label="السجل الصحي" value={o.mode} onChange={(v:string|null)=>change({mode:v??'blank'})}
         data={[{value:'blank',label:'جميع الطلاب'},{value:'recorded',label:'من لديهم بيانات في الحقول المختارة'}]}/>}
       {k==='notes'&&<AppSelect label="الطالب" searchable clearable data={items(people)} value={o.students[0]??null} onChange={(v:string|null)=>change({students:v?[v]:[]})}/>}
@@ -70,17 +72,11 @@ function Options({template,o,change,section,bus,exam,types,sections,tests,buses,
       {k==='days'&&<MultiSelect label="أيام الدوام" data={['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].map((label,i)=>({label,value:String(i)}))} value={o.days} onChange={days=>change({days})}/>}
       {individual(k)&&<AppInput type="textarea" label="نص النموذج" placeholder="استخدم {الطالب} و{الشعبة} للتعبئة التلقائية" value={o.body} onChange={v=>change({body:inputText(v)})}/>}
       <AppInput label={individual(k)?'عنوان بديل':'وصف الورقة'} placeholder="نوع الاختبار أو الشهر أو ملاحظات" value={o.caption} onChange={e=>change({caption:inputText(e)})}/>
-      {!(k==='exam'&&o.mode==='filled')&&<AppInput label="أعمدة يدوية يفصل بينها |" value={o.fields} onChange={e=>change({fields:inputText(e)})}/>}
+      {!(k==='review'&&o.mode==='filled')&&<AppInput label="أعمدة إضافية يفصل بينها |" value={o.fields} onChange={e=>change({fields:inputText(e)})}/>}
       {k!=='ranking'&&<AppSelect label="ترتيب الأسماء" value={o.sort} onChange={(v:string|null)=>change({sort:v??'original'})}
         data={[{value:'original',label:'ترتيب النظام'},{value:'name',label:'أبجدي'},{value:'id',label:'الرقم'},{value:'date',label:'تاريخ التسجيل'}]}/>}
-      <AppSelect label="الورق" value={o.paper} data={['A4','A3']} onChange={(v:string|null)=>change({paper:v??'A4'})}/>
-      <AppSelect label="اتجاه الورقة" value={o.orientation} onChange={(v:string|null)=>change({orientation:v??'auto'})}
-        data={[{value:'auto',label:'تلقائي'},{value:'portrait',label:'طولي'},{value:'landscape',label:'عرضي'}]}/>
-      <AppInput type="number" min={1} max={60} label="أقصى عدد أسطر لكل صفحة" value={o.count} onChange={v=>change({count:Number(inputText(v))||1})}/>
-      <AppInput type="number" min={7} max={24} label="ارتفاع السطر بالملم" value={o.height} onChange={v=>change({height:Number(inputText(v))||9})}/>
     </SimpleGrid>
-    <Group>{(['header','logo','sign','max'] as const).map((field,i)=>(field!=='max'||['marks','final'].includes(k))&&
-      <Checkbox key={field} label={['الترويسة','الشعار','التواقيع','العلامة العظمى'][i]} checked={o[field]} onChange={e=>change({[field]:e.currentTarget.checked})}/>)}</Group>
+    <LayoutFields marks={['marks','final'].includes(k)}/>
   </Stack></AppSurface>;
 }
 function Actions({ready,save,restore,excel}:{ready:boolean;save:()=>void;restore:()=>void;excel:()=>void}){
