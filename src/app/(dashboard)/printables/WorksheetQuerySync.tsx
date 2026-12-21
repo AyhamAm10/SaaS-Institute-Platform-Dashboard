@@ -40,7 +40,8 @@ export function WorksheetQuerySync({template,scope,back}:{template:Template;para
   const pages=issue||data.isFetching||data.isError||choices.isError||tests.isError||buses.isError?[]:buildPages(k,template.title,sheets,examType?{...o,caption:[examType,o.caption].filter(Boolean).join(' · ')}:o,new Date(data.dataUpdatedAt).toISOString());
   const storage='layout-'+scope+'-'+k;
   function save(){
-    const layout=Object.fromEntries(Object.keys(defaultLayout).map(key=>[key,o[key as keyof Options]]));
+    const keys = Object.keys(defaultLayout) as (keyof typeof defaultLayout)[];
+    const layout = Object.fromEntries(keys.map(key => [key, o[key]]));
     try{localStorage.setItem(storage,JSON.stringify({...layout,fields:o.fields,info:o.info,days:o.days}));notify('تم حفظ تنسيق الورقة على هذا الجهاز');}
     catch{notify('تعذّر حفظ التنسيق');}
   }
