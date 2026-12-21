@@ -13,13 +13,13 @@ import { getStudentById } from '@/src/core/api/students.api';
 import { reportLink } from '@/src/components/controllers/report/init/report-link';
 import { ReportCard } from '../reports/ui/ReportCard';
 import { usePathname,redirect } from 'next/navigation';
-import { catalogCenter,centers,destination,reportGroup,reportGroups,type Center } from './init/centers';
+import { catalogCenter,centers,destination,reportGroup,reportGroups,type Center as CenterKey } from './init/centers';
 import { groups,templates } from './init/templates';
 import { WorksheetController } from './WorksheetController';
 
 export function PrintablesQuerySync(){
   const path=usePathname();
-  const center:Center=path==='/reports'?'reports':path==='/documents'?'documents':'printables';
+  const center: CenterKey = path==='/reports'?'reports':path==='/documents'?'documents':'printables';
   const search=useSearchParams();
   const {can,user}=useAuth();
   const branch=useOperationalContextStore(s=>s.activeBranchId);

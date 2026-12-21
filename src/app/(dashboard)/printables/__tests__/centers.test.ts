@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {it} from 'node:test';
 import {catalogCenter,destination,reportGroup,reportGroups} from '../init/centers';
 import {initial,templates} from '../init/templates';
-import {formattedPages} from '../utils/layout';
+import {formattedPages} from '../utils/print-layout';
 
 it('separates input sheets from calculated results and individually issued forms',()=>{
   assert.equal(destination('exam'),'printables');

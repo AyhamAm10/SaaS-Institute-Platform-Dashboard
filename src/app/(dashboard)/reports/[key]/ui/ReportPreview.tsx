@@ -3,7 +3,7 @@
 import {Preview} from '../../../printables/ui/Preview';
 import {LayoutFields} from '../../../printables/ui/LayoutFields';
 import {usePrintMirror} from '../../../printables/store/printables.store';
-import {formattedPages,layoutValues} from '../../../printables/utils/layout';
+import {formattedPages,layoutValues} from '../../../printables/utils/print-layout';
 import { Alert, Checkbox, Group, Box, Center, Loader, Stack, Text } from '@mantine/core';
 import { IconAlertCircle, IconFileDescription } from '@tabler/icons-react';
 import { AppButton, AppEmptyState, AppReport } from '@/src/components/controllers';
